@@ -1,0 +1,313 @@
+{
+  "_nota": "Todos los valores cerrados del dominio, con el string exacto con el que se serializan. Cambiar un string rompe todo snapshot ya guardado.",
+  "tipoCuenta": {
+    "valores": [
+      "cash",
+      "debit",
+      "credit",
+      "savings",
+      "digital_wallet"
+    ],
+    "etiquetas": {
+      "cash": {
+        "es": "Efectivo",
+        "en": "Cash",
+        "pt": "Dinheiro"
+      },
+      "debit": {
+        "es": "Débito",
+        "en": "Debit",
+        "pt": "Débito"
+      },
+      "credit": {
+        "es": "Crédito",
+        "en": "Credit",
+        "pt": "Crédito"
+      },
+      "savings": {
+        "es": "Ahorros",
+        "en": "Savings",
+        "pt": "Poupança"
+      },
+      "digital_wallet": {
+        "es": "Wallet",
+        "en": "Wallet",
+        "pt": "Carteira"
+      }
+    },
+    "reglas": {
+      "credit": "Único tipo cuyo saldo guardado representa DEUDA positiva. Único que admite cuotas y detalles de tarjeta. Queda FUERA de la liquidez.",
+      "resto": "Saldo disponible. Suma a liquidez."
+    }
+  },
+  "tipoMovimiento": {
+    "valores": [
+      "income",
+      "expense",
+      "transfer"
+    ],
+    "reglas": {
+      "income": "Solo cuentaDestino. Suma al saldo.",
+      "expense": "Solo cuentaOrigen. Resta del saldo. Es el ÚNICO tipo que consume presupuesto.",
+      "transfer": "Ambas cuentas. Si además lleva `metaId` y no lleva cuentaDestino, es un aporte a meta."
+    }
+  },
+  "tipoPresupuesto": {
+    "valores": [
+      "fixed",
+      "percentage_of_income"
+    ],
+    "reglas": {
+      "fixed": "`limite` es un importe absoluto (100 = S/ 100).",
+      "percentage_of_income": "`limite` es una fracción entre 0 y 1 (0.15 = 15 %). El importe se resuelve contra el ingreso aplicable del periodo."
+    }
+  },
+  "periodoPresupuesto": {
+    "valores": [
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "clavePeriodo": {
+      "weekly": "YYYY-Www — semana ISO-8601 (la que contiene su jueves)",
+      "monthly": "YYYY-MM",
+      "yearly": "YYYY"
+    }
+  },
+  "baseIngreso": {
+    "_para": "Solo presupuestos de tipo porcentaje. '% de mi ingreso' tiene tres lecturas razonables y hay que fijar cuál.",
+    "valores": [
+      "current_month",
+      "previous_month",
+      "rolling_3m_avg"
+    ],
+    "etiquetas": {
+      "current_month": {
+        "es": "Ingresos de este mes",
+        "en": "This month's income",
+        "pt": "Receita deste mês"
+      },
+      "previous_month": {
+        "es": "Ingresos del mes anterior",
+        "en": "Last month's income",
+        "pt": "Receita do mês passado"
+      },
+      "rolling_3m_avg": {
+        "es": "Promedio de los últimos 3 meses",
+        "en": "3-month average",
+        "pt": "Média dos últimos 3 meses"
+      }
+    },
+    "default": "current_month",
+    "_aviso": "Las dos bases no-triviales estaban MAL implementadas en el Flutter (handoff-v1/DEUDA-CONOCIDA.md §2). En Postgres se calculan por consulta, así que el bug no se puede heredar, pero el test de CONTRATOS.md con seis meses de valores distintos sigue siendo obligatorio."
+  },
+  "tipoRecordatorio": {
+    "valores": [
+      "credit_card",
+      "mobile_plan",
+      "insurance",
+      "rent",
+      "utilities",
+      "internet",
+      "subscription",
+      "loan",
+      "tax",
+      "other"
+    ],
+    "_etiquetas_nota": "Cuatro tipos tienen etiqueta larga (formulario) y corta (fila de lista). Donde solo hay una, sirve para ambos sitios.",
+    "etiquetas": {
+      "credit_card": {
+        "larga": {
+          "es": "Tarjeta de crédito",
+          "en": "Credit card",
+          "pt": "Cartão de crédito"
+        },
+        "corta": {
+          "es": "Tarjeta",
+          "en": "Card",
+          "pt": "Cartão"
+        }
+      },
+      "mobile_plan": {
+        "larga": {
+          "es": "Línea celular",
+          "en": "Mobile plan",
+          "pt": "Linha celular"
+        },
+        "corta": {
+          "es": "Celular",
+          "en": "Mobile",
+          "pt": "Celular"
+        }
+      },
+      "insurance": {
+        "larga": {
+          "es": "Seguro",
+          "en": "Insurance",
+          "pt": "Seguro"
+        }
+      },
+      "rent": {
+        "larga": {
+          "es": "Alquiler",
+          "en": "Rent",
+          "pt": "Aluguel"
+        }
+      },
+      "utilities": {
+        "larga": {
+          "es": "Servicios (luz, agua, gas)",
+          "en": "Utilities (power, water, gas)",
+          "pt": "Serviços (luz, água, gás)"
+        },
+        "corta": {
+          "es": "Servicios",
+          "en": "Utilities",
+          "pt": "Serviços"
+        }
+      },
+      "internet": {
+        "larga": {
+          "es": "Internet / Cable",
+          "en": "Internet / Cable",
+          "pt": "Internet / TV a cabo"
+        },
+        "corta": {
+          "es": "Internet",
+          "en": "Internet",
+          "pt": "Internet"
+        }
+      },
+      "subscription": {
+        "larga": {
+          "es": "Suscripción",
+          "en": "Subscription",
+          "pt": "Assinatura"
+        }
+      },
+      "loan": {
+        "larga": {
+          "es": "Préstamo / Crédito",
+          "en": "Loan / Credit",
+          "pt": "Empréstimo / Crédito"
+        },
+        "corta": {
+          "es": "Préstamo",
+          "en": "Loan",
+          "pt": "Empréstimo"
+        }
+      },
+      "tax": {
+        "larga": {
+          "es": "Impuesto",
+          "en": "Tax",
+          "pt": "Imposto"
+        }
+      },
+      "other": {
+        "larga": {
+          "es": "Otro",
+          "en": "Other",
+          "pt": "Outro"
+        }
+      }
+    },
+    "fallback": "Un código desconocido cae a `other`, nunca lanza.",
+    "_fase": "FASE 2 — los recordatorios no entran en la v1 (PLAN-MAESTRO.md D10). Se conserva el catálogo para no rehacerlo."
+  },
+  "frecuenciaRecordatorio": {
+    "valores": [
+      "weekly",
+      "monthly",
+      "yearly",
+      "one_time"
+    ],
+    "etiquetas": {
+      "weekly": {
+        "es": "Semanal",
+        "en": "Weekly",
+        "pt": "Semanal"
+      },
+      "monthly": {
+        "es": "Mensual",
+        "en": "Monthly",
+        "pt": "Mensal"
+      },
+      "yearly": {
+        "es": "Anual",
+        "en": "Yearly",
+        "pt": "Anual"
+      },
+      "one_time": {
+        "es": "Único",
+        "en": "One time",
+        "pt": "Único"
+      }
+    },
+    "fallback": "Un código desconocido cae a `monthly`.",
+    "_fase": "FASE 2 - ver tipoRecordatorio."
+  },
+  "estadoCuota": {
+    "valores": [
+      "pending",
+      "paid",
+      "overdue",
+      "cancelled"
+    ],
+    "abierta": [
+      "pending",
+      "overdue"
+    ],
+    "_nota": "Adelantar y anular cuotas son Fase 2. En la v1 una cuota solo pasa de `pending` a `paid`, y a `overdue` por vencimiento. `cancelled` queda declarado y sin uso."
+  },
+  "rolMiembro": {
+    "valores": [
+      "owner",
+      "editor",
+      "viewer"
+    ],
+    "nota": "Hoy solo se usa `owner`. Se conserva porque añadir el esquema de miembros después es caro. Ver MODELO-DATOS.md.",
+    "_fase": "Las cuentas compartidas están FUERA, decidido. En la v1 no hay tabla de miembros: cada fila lleva una columna `propietario` y RLS la filtra. Este enum queda como reserva documental."
+  },
+  "idiomas": {
+    "valores": [
+      "es",
+      "en",
+      "pt"
+    ],
+    "default": "es",
+    "nota": "Cualquier otro idioma del navegador cae a `es`.",
+    "_fase": "En la v1 solo se pinta `es` (D10). Los catálogos ya traen en/pt: no se borran, se ignoran."
+  },
+  "modoInteres": {
+    "_para": "Cómo se captura el interés de una compra en cuotas. Los tres desembocan en la misma tasa efectiva mensual; solo cambia qué le pedimos a la persona. Ver PLAN-MAESTRO.md D6 y MECANICAS.md §5.",
+    "valores": [
+      "sin_interes",
+      "por_monto_cuota",
+      "por_tasa"
+    ],
+    "etiquetas": {
+      "sin_interes": {
+        "es": "Sin intereses",
+        "en": "No interest",
+        "pt": "Sem juros"
+      },
+      "por_monto_cuota": {
+        "es": "Sé cuánto pago al mes",
+        "en": "I know the monthly payment",
+        "pt": "Sei quanto pago por mês"
+      },
+      "por_tasa": {
+        "es": "Sé la tasa (TEA)",
+        "en": "I know the rate (APR)",
+        "pt": "Sei a taxa"
+      }
+    },
+    "reglas": {
+      "sin_interes": "`tem = 0`. cuota = capital / n. Es el default.",
+      "por_monto_cuota": "La persona escribe el importe de la cuota que le muestra el banco. La `tem` se despeja por bisección. Es el modo esperado: nadie conoce su TEA, todos ven «12 de S/ 287.50».",
+      "por_tasa": "La persona escribe la TEA. `tem = (1+tea)^(1/12) − 1`."
+    },
+    "default": "sin_interes"
+  }
+}

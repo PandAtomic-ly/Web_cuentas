@@ -1,0 +1,17 @@
+{
+  "_nota": "País (ISO 3166) → moneda sugerida. Sirve SOLO para proponer la moneda inicial a alguien que empieza: quien abre la app desde México debería empezar en MXN, no en soles. Nunca para convertir ni para decidir nada después del alta.",
+  "_por_que_pais_y_no_idioma": "es-MX y es-PE comparten idioma y no comparten moneda. El idioma no sirve para esto.",
+  "_fallback": "Si el país no está en el mapa, devolver null y que quien llama decida — nunca inventar una moneda.",
+  "mapa": {
+    "PE": "PEN", "MX": "MXN", "BR": "BRL", "AR": "ARS", "CO": "COP",
+    "CL": "CLP", "UY": "UYU", "BO": "BOB", "PY": "PYG", "CR": "CRC",
+    "GT": "GTQ", "DO": "DOP", "VE": "VES", "HN": "HNL", "NI": "NIO",
+    "PA": "PAB", "EC": "USD", "SV": "USD", "PR": "USD", "US": "USD",
+    "GB": "GBP", "JP": "JPY", "CH": "CHF", "CA": "CAD", "AU": "AUD",
+    "CN": "CNY", "NZ": "AUD",
+    "ES": "EUR", "FR": "EUR", "DE": "EUR", "IT": "EUR", "PT": "EUR",
+    "NL": "EUR", "BE": "EUR", "AT": "EUR", "IE": "EUR", "FI": "EUR",
+    "GR": "EUR", "SK": "EUR", "SI": "EUR", "LT": "EUR", "LV": "EUR",
+    "EE": "EUR", "LU": "EUR", "MT": "EUR", "CY": "EUR", "HR": "EUR"
+  }
+}

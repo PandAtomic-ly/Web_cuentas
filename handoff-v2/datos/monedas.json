@@ -1,0 +1,44 @@
+{
+  "_nota": "Catálogo de monedas soportadas. Extraído de lib/core/currencies/currency_catalog.dart. Los decimales son ISO 4217 reales: NO son 2 por defecto. `separadores` decide cómo se agrupan miles y decimales, y NO se debe delegar a la librería de locale del entorno (ver MECANICAS.md §1.1).",
+  "_separadores": {
+    "punto": "1,234.56 — coma para miles, punto para decimales",
+    "coma": "1.234,56 — punto para miles, coma para decimales"
+  },
+  "fijadas": ["PEN", "USD", "EUR"],
+  "monedas": [
+    { "codigo": "PEN", "simbolo": "S/",   "decimales": 2, "separadores": "punto", "nombre": { "es": "Sol peruano",           "en": "Peruvian Sol",        "pt": "Sol peruano" },        "region": { "es": "Perú",          "en": "Peru",            "pt": "Peru" } },
+    { "codigo": "MXN", "simbolo": "$",    "decimales": 2, "separadores": "punto", "nombre": { "es": "Peso mexicano",         "en": "Mexican Peso",        "pt": "Peso mexicano" },      "region": { "es": "México",        "en": "Mexico",          "pt": "México" } },
+    { "codigo": "BRL", "simbolo": "R$",   "decimales": 2, "separadores": "coma",  "nombre": { "es": "Real brasileño",        "en": "Brazilian Real",      "pt": "Real brasileiro" },    "region": { "es": "Brasil",        "en": "Brazil",          "pt": "Brasil" } },
+    { "codigo": "ARS", "simbolo": "$",    "decimales": 2, "separadores": "coma",  "nombre": { "es": "Peso argentino",        "en": "Argentine Peso",      "pt": "Peso argentino" },     "region": { "es": "Argentina",     "en": "Argentina",       "pt": "Argentina" } },
+    { "codigo": "COP", "simbolo": "$",    "decimales": 2, "separadores": "coma",  "nombre": { "es": "Peso colombiano",       "en": "Colombian Peso",      "pt": "Peso colombiano" },    "region": { "es": "Colombia",      "en": "Colombia",        "pt": "Colômbia" } },
+    { "codigo": "CLP", "simbolo": "$",    "decimales": 0, "separadores": "coma",  "nombre": { "es": "Peso chileno",          "en": "Chilean Peso",        "pt": "Peso chileno" },       "region": { "es": "Chile",         "en": "Chile",           "pt": "Chile" } },
+    { "codigo": "UYU", "simbolo": "$U",   "decimales": 2, "separadores": "coma",  "nombre": { "es": "Peso uruguayo",         "en": "Uruguayan Peso",      "pt": "Peso uruguaio" },      "region": { "es": "Uruguay",       "en": "Uruguay",         "pt": "Uruguai" } },
+    { "codigo": "BOB", "simbolo": "Bs",   "decimales": 2, "separadores": "coma",  "nombre": { "es": "Boliviano",             "en": "Bolivian Boliviano",  "pt": "Boliviano" },          "region": { "es": "Bolivia",       "en": "Bolivia",         "pt": "Bolívia" } },
+    { "codigo": "PYG", "simbolo": "₲",    "decimales": 0, "separadores": "coma",  "nombre": { "es": "Guaraní",               "en": "Paraguayan Guarani",  "pt": "Guarani" },            "region": { "es": "Paraguay",      "en": "Paraguay",        "pt": "Paraguai" } },
+    { "codigo": "CRC", "simbolo": "₡",    "decimales": 2, "separadores": "coma",  "nombre": { "es": "Colón costarricense",   "en": "Costa Rican Colón",   "pt": "Colón costarriquenho" },"region": { "es": "Costa Rica",   "en": "Costa Rica",      "pt": "Costa Rica" } },
+    { "codigo": "GTQ", "simbolo": "Q",    "decimales": 2, "separadores": "punto", "nombre": { "es": "Quetzal",               "en": "Guatemalan Quetzal",  "pt": "Quetzal" },            "region": { "es": "Guatemala",     "en": "Guatemala",       "pt": "Guatemala" } },
+    { "codigo": "DOP", "simbolo": "RD$",  "decimales": 2, "separadores": "punto", "nombre": { "es": "Peso dominicano",       "en": "Dominican Peso",      "pt": "Peso dominicano" },    "region": { "es": "R. Dominicana", "en": "Dominican Rep.",  "pt": "Rep. Dominicana" } },
+    { "codigo": "VES", "simbolo": "Bs.S", "decimales": 2, "separadores": "coma",  "nombre": { "es": "Bolívar soberano",      "en": "Venezuelan Bolívar",  "pt": "Bolívar soberano" },   "region": { "es": "Venezuela",     "en": "Venezuela",       "pt": "Venezuela" } },
+    { "codigo": "HNL", "simbolo": "L",    "decimales": 2, "separadores": "punto", "nombre": { "es": "Lempira",               "en": "Honduran Lempira",    "pt": "Lempira" },            "region": { "es": "Honduras",      "en": "Honduras",        "pt": "Honduras" } },
+    { "codigo": "NIO", "simbolo": "C$",   "decimales": 2, "separadores": "punto", "nombre": { "es": "Córdoba",               "en": "Nicaraguan Córdoba",  "pt": "Córdoba" },            "region": { "es": "Nicaragua",     "en": "Nicaragua",       "pt": "Nicarágua" } },
+    { "codigo": "PAB", "simbolo": "B/.",  "decimales": 2, "separadores": "punto", "nombre": { "es": "Balboa",                "en": "Panamanian Balboa",   "pt": "Balboa" },             "region": { "es": "Panamá",        "en": "Panama",          "pt": "Panamá" } },
+
+    { "codigo": "USD", "simbolo": "$",    "decimales": 2, "separadores": "punto", "nombre": { "es": "Dólar estadounidense",  "en": "US Dollar",           "pt": "Dólar americano" },    "region": { "es": "Estados Unidos","en": "United States",   "pt": "Estados Unidos" } },
+    { "codigo": "EUR", "simbolo": "€",    "decimales": 2, "separadores": "coma",  "nombre": { "es": "Euro",                  "en": "Euro",                "pt": "Euro" },               "region": { "es": "Eurozona",      "en": "Eurozone",        "pt": "Zona do Euro" } },
+    { "codigo": "GBP", "simbolo": "£",    "decimales": 2, "separadores": "punto", "nombre": { "es": "Libra esterlina",       "en": "Pound Sterling",      "pt": "Libra esterlina" },    "region": { "es": "Reino Unido",   "en": "United Kingdom",  "pt": "Reino Unido" } },
+    { "codigo": "JPY", "simbolo": "¥",    "decimales": 0, "separadores": "punto", "nombre": { "es": "Yen japonés",           "en": "Japanese Yen",        "pt": "Iene japonês" },       "region": { "es": "Japón",         "en": "Japan",           "pt": "Japão" } },
+    { "codigo": "CHF", "simbolo": "Fr",   "decimales": 2, "separadores": "coma",  "nombre": { "es": "Franco suizo",          "en": "Swiss Franc",         "pt": "Franco suíço" },       "region": { "es": "Suiza",         "en": "Switzerland",     "pt": "Suíça" } },
+    { "codigo": "CAD", "simbolo": "C$",   "decimales": 2, "separadores": "punto", "nombre": { "es": "Dólar canadiense",      "en": "Canadian Dollar",     "pt": "Dólar canadense" },    "region": { "es": "Canadá",        "en": "Canada",          "pt": "Canadá" } },
+    { "codigo": "AUD", "simbolo": "A$",   "decimales": 2, "separadores": "punto", "nombre": { "es": "Dólar australiano",     "en": "Australian Dollar",   "pt": "Dólar australiano" },  "region": { "es": "Australia",     "en": "Australia",       "pt": "Austrália" } },
+    { "codigo": "CNY", "simbolo": "¥",    "decimales": 2, "separadores": "punto", "nombre": { "es": "Yuan",                  "en": "Chinese Yuan",        "pt": "Yuan" },               "region": { "es": "China",         "en": "China",           "pt": "China" } },
+
+    { "codigo": "BTC", "simbolo": "₿",    "decimales": 8, "separadores": "punto", "nombre": { "es": "Bitcoin",               "en": "Bitcoin",             "pt": "Bitcoin" },            "region": { "es": "Cripto",        "en": "Crypto",          "pt": "Cripto" } },
+    { "codigo": "ETH", "simbolo": "Ξ",    "decimales": 8, "separadores": "punto", "nombre": { "es": "Ethereum",              "en": "Ethereum",            "pt": "Ethereum" },           "region": { "es": "Cripto",        "en": "Crypto",          "pt": "Cripto" } }
+  ],
+  "_reglas": [
+    "Los decimales del catálogo mandan sobre cualquier default de 2. También limitan cuántos decimales acepta el teclado numérico.",
+    "En pantalla, las cripto se recortan a 4 decimales aunque el catálogo declare 8.",
+    "El símbolo va SIEMPRE delante del número. Ningún país de la región lo pone detrás.",
+    "Una moneda desconocida (fuera del catálogo) no debe romper nada: 2 decimales y el propio código como símbolo."
+  ]
+}

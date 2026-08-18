@@ -1,0 +1,294 @@
+{
+  "_nota": "Categorías de sistema. Los ids son FIJOS y no se traducen nunca: se traduce la etiqueta al pintarla. Un id de sistema que cambie huérfana todos los movimientos y presupuestos que lo referencian.",
+  "_icono": "`icono` es una clave semántica, no un icono de ninguna librería concreta. Mapéala a lo que use el nuevo front.",
+  "_color": "Los hex son los defaults actuales, calibrados contra un fondo casi negro. Son DATO (identidad de la categoría), no token de diseño: si el nuevo producto tiene fondo claro hay que revalidar contraste. Ver DEUDA-CONOCIDA.md.",
+  "gasto": [
+    {
+      "id": "sys_comida",
+      "icono": "food",
+      "color": "FFC46B",
+      "nombre": {
+        "es": "Comida",
+        "en": "Food",
+        "pt": "Comida"
+      }
+    },
+    {
+      "id": "sys_transporte",
+      "icono": "transport",
+      "color": "8FD8FF",
+      "nombre": {
+        "es": "Transporte",
+        "en": "Transport",
+        "pt": "Transporte"
+      }
+    },
+    {
+      "id": "sys_ocio",
+      "icono": "leisure",
+      "color": "C3A0FF",
+      "nombre": {
+        "es": "Ocio",
+        "en": "Leisure",
+        "pt": "Lazer"
+      }
+    },
+    {
+      "id": "sys_suscripciones",
+      "icono": "subscriptions",
+      "color": "FF8FB1",
+      "nombre": {
+        "es": "Suscripciones",
+        "en": "Subscriptions",
+        "pt": "Assinaturas"
+      }
+    },
+    {
+      "id": "sys_hogar",
+      "icono": "home",
+      "color": "5BE49B",
+      "nombre": {
+        "es": "Hogar",
+        "en": "Home",
+        "pt": "Casa"
+      }
+    },
+    {
+      "id": "sys_salud",
+      "icono": "health",
+      "color": "FF6B6B",
+      "nombre": {
+        "es": "Salud",
+        "en": "Health",
+        "pt": "Saúde"
+      }
+    },
+    {
+      "id": "sys_educacion",
+      "icono": "education",
+      "color": "6BC5FF",
+      "nombre": {
+        "es": "Educación",
+        "en": "Education",
+        "pt": "Educação"
+      }
+    },
+    {
+      "id": "sys_ropa",
+      "icono": "clothing",
+      "color": "FFE06B",
+      "nombre": {
+        "es": "Ropa",
+        "en": "Clothing",
+        "pt": "Roupa"
+      }
+    },
+    {
+      "id": "sys_regalos",
+      "icono": "gifts",
+      "color": "FFA98C",
+      "nombre": {
+        "es": "Regalos",
+        "en": "Gifts",
+        "pt": "Presentes"
+      }
+    },
+    {
+      "id": "sys_otros",
+      "icono": "other",
+      "color": "B0B6BB",
+      "nombre": {
+        "es": "Otros",
+        "en": "Other",
+        "pt": "Outros"
+      }
+    }
+  ],
+  "ingreso": [
+    {
+      "id": "sys_salario",
+      "icono": "salary",
+      "color": "5BE49B",
+      "nombre": {
+        "es": "Salario",
+        "en": "Salary",
+        "pt": "Salário"
+      }
+    },
+    {
+      "id": "sys_inversiones",
+      "icono": "investment",
+      "color": "6BC5FF",
+      "nombre": {
+        "es": "Inversiones",
+        "en": "Investments",
+        "pt": "Investimentos"
+      }
+    },
+    {
+      "id": "sys_reembolsos",
+      "icono": "refund",
+      "color": "C3A0FF",
+      "nombre": {
+        "es": "Reembolsos",
+        "en": "Refunds",
+        "pt": "Reembolsos"
+      }
+    },
+    {
+      "id": "sys_otros",
+      "icono": "other",
+      "color": "B0B6BB",
+      "nombre": {
+        "es": "Otros",
+        "en": "Other",
+        "pt": "Outros"
+      }
+    }
+  ],
+  "_nota_sys_otros": "`sys_otros` aparece a propósito en las dos listas: es la misma categoría, elegible desde ingreso y desde gasto.",
+  "sistema_no_elegibles": [
+    {
+      "id": "sys_transferencia",
+      "icono": "bank",
+      "nombre": {
+        "es": "Transferencia",
+        "en": "Transfer",
+        "pt": "Transferência"
+      },
+      "regla": "Se asigna automáticamente a toda transferencia y a todo aporte a meta. No se ofrece en el selector."
+    },
+    {
+      "id": "sys_ajuste",
+      "icono": "tune",
+      "color": "B0B6BB",
+      "nombre": {
+        "es": "Ajuste de saldo",
+        "en": "Balance adjustment",
+        "pt": "Ajuste de saldo"
+      },
+      "regla": "PSEUDO-CATEGORÍA. No se puede elegir al crear un movimiento ni al crear un presupuesto. Existe solo para que el movimiento de cuadre tenga un id estable con el que el resto de la app lo reconozca y lo EXCLUYA de toda estadística. Ver MECANICAS.md §2 de handoff-v2."
+    },
+    {
+      "id": "sys_intereses",
+      "icono": "percent",
+      "color": "FF9F0A",
+      "nombre": {
+        "es": "Intereses de tarjeta",
+        "en": "Card interest",
+        "pt": "Juros do cartão"
+      },
+      "regla": "Se asigna automáticamente al apunte de interés que genera `pagar_cuota`. No se ofrece en el selector ni se puede presupuestar. A DIFERENCIA de `sys_ajuste` SÍ es un gasto real: `cuenta_para_stats = true`, entra en el resumen del mes y en el desglose por categoría. Existe para poder responder cuánto se pagó al año solo en intereses de tarjeta. Ver MECANICAS.md §5.6 y PLAN-MAESTRO.md D9."
+    }
+  ],
+  "categorias_propias": {
+    "id": "custom_<uuid>",
+    "campos": [
+      "id",
+      "nombre",
+      "icono",
+      "color",
+      "esIngreso"
+    ],
+    "reglas": [
+      "El nombre lo escribe la persona en su idioma y NO se traduce.",
+      "Se guarda la clave del icono, nunca un codepoint ni una ruta de asset.",
+      "El color se guarda 'RRGGBB' o 'AARRGGBB'.",
+      "Resolución de una categoría por id: primero sistema, luego propias. Si no aparece en ninguna, la fila debe seguir pintándose (nunca romper por una categoría borrada)."
+    ]
+  },
+  "iconos_disponibles": [
+    "tag",
+    "food",
+    "coffee",
+    "groceries",
+    "transport",
+    "bus",
+    "fuel",
+    "flight",
+    "home",
+    "bills",
+    "health",
+    "fitness",
+    "education",
+    "leisure",
+    "games",
+    "movies",
+    "music",
+    "subscriptions",
+    "shopping",
+    "clothing",
+    "gifts",
+    "pets",
+    "kids",
+    "beauty",
+    "tech",
+    "phone",
+    "internet",
+    "salary",
+    "business",
+    "investment",
+    "savings",
+    "refund",
+    "bank",
+    "crypto",
+    "tip",
+    "star",
+    "heart",
+    "other"
+  ],
+  "paleta_identidad": {
+    "_nota": "Colores que la persona puede elegir para SUS categorías y metas. Aquí el color sí significa identidad, porque lo eligió un humano para reconocer lo suyo.",
+    "colores": [
+      {
+        "hex": "FFC46B",
+        "nombre": "ámbar"
+      },
+      {
+        "hex": "6BC5FF",
+        "nombre": "azul"
+      },
+      {
+        "hex": "5BE49B",
+        "nombre": "verde"
+      },
+      {
+        "hex": "FF6B6B",
+        "nombre": "rojo"
+      },
+      {
+        "hex": "C3A0FF",
+        "nombre": "morado"
+      },
+      {
+        "hex": "5BE0D0",
+        "nombre": "turquesa"
+      },
+      {
+        "hex": "FFE06B",
+        "nombre": "amarillo"
+      },
+      {
+        "hex": "FF8FB1",
+        "nombre": "rosa"
+      },
+      {
+        "hex": "FFA98C",
+        "nombre": "coral"
+      },
+      {
+        "hex": "8FD8FF",
+        "nombre": "cielo"
+      },
+      {
+        "hex": "B0B6BB",
+        "nombre": "gris"
+      },
+      {
+        "hex": "7FD4C1",
+        "nombre": "jade"
+      }
+    ]
+  },
+  "_nota_cuenta_para_stats": "Las tres pseudo-categorías no se ofrecen en el selector, pero solo UNA sale de las estadísticas. `sys_ajuste` → cuenta_para_stats = FALSE (no es dinero que nadie decidiera gastar). `sys_transferencia` y `sys_intereses` → cuenta_para_stats = TRUE. Confundirlas es como se pierde el gasto en intereses del año."
+}

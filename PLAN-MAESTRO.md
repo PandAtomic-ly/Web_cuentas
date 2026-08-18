@@ -13,11 +13,14 @@ PROGRESO DEL PROYECTO
 [ ] Etapa 5: Soporte
 ```
 
-**Documentos hermanos:**
-`HALO-FUNCIONES.md` (inventario funcional, para diseño) ·
-`handoff-v2/ESQUEMA-SQL.md` (tablas y funciones) ·
+**Documentos hermanos** — la especificación viva es `handoff-v2/`:
 `handoff-v2/CLAUDE.md` (reglas del repo) ·
-`metricas.sql` (medición) · `datos/` (catálogos)
+`handoff-v2/MECANICAS.md` (dominio, con el porqué) ·
+`handoff-v2/ESQUEMA-SQL.md` (tablas y funciones) ·
+`handoff-v2/FLUJOS.md` · `handoff-v2/CONTRATOS.md` ·
+`handoff-v2/datos/` (catálogos) ·
+`HALO-FUNCIONES.md` y `metricas.sql` (pendientes, ver §10) ·
+`handoff-v1/` (congelado: histórico, no especificación)
 
 ---
 
@@ -57,8 +60,11 @@ Todo lo cerrado hasta hoy, con su motivo. Si algo se revierte, se anota aquí.
 | D10 | **Metas, recordatorios, inglés y portugués pasan a Fase 2** | no caben en el calendario real y ninguno es la razón por la que alguien abriría Halo |
 | D11 | **Búsqueda de movimientos y cola de escritura optimista entran en la v1** | sin la primera, la lista es inservible a los dos meses; sin la segunda, registrar un gasto con mala señal falla |
 | D12 | El resumen mensual incremental, el reinicio de presupuestos por llave y las reglas de integridad local **se eliminan** | existían porque el Flutter local no tenía motor de consultas. Con Postgres son consultas |
-| D13 | Los catálogos de `datos/` se generan de cero | los originales no llegaron; al ser base nueva, no hay datos que migrar |
+| D13 | ~~Los catálogos de `datos/` se generan de cero~~ · **Corregida el 18-08:** los originales aparecieron y se reutilizan tal cual | 26 monedas con decimales ISO y separadores por país, categorías con ids fijos y enums con su serialización. Regenerarlos era trabajo tirado. Solo se añadió `sys_intereses` y el enum `modo_interes` |
 | D14 | **Métricas por SQL sobre los propios datos**, sin herramienta de analítica | un usuario que anota un gasto ya deja una fila con fecha y dueño |
+| D15 | **Escritorio es el mismo layout móvil centrado a 480 px** | dos layouts costarían dos semanas de septiembre. El uso va a ser móvil y los mockups de escritorio se reinterpretan, no se portan |
+| D16 | **Una compra en cuotas no es un gasto del mes en que se hizo: modelo devengo.** La compra mueve la deuda; cada mes cuenta el capital de la cuota que vence, con la categoría de la compra, más su interés | es la promesa del §1 escrita en el esquema. Comprar un portátil en doce cuotas no es gastar S/ 3 000 en octubre: es deber S/ 3 000 y gastar S/ 287.50 al mes durante un año. El modelo contrario revienta el presupuesto de octubre y deja once meses artificialmente limpios |
+| D17 | El devengo va **por vencimiento, no por pago** | pagar tarde reescribiría un mes ya cerrado. Y como el cuadro de amortización existe desde el día de la compra, los meses futuros ya saben lo que tienen comprometido — que es lo que convierte las cuotas de una lista en una previsión |
 
 ---
 
@@ -202,7 +208,7 @@ de dos horas sin perder nada.
 | Mié 19 | Auth con correo, perfil, flujo de alta. Formato de moneda en TS con tests | dos usuarios de prueba existen y no se ven entre sí |
 | Jue 20 | `_aplicar_movimiento(mov, signo)` y crear / editar / borrar | aplicar y revertir se cancelan exactamente |
 | Vie 21 | Ajuste de saldo, transferencias entre monedas, crédito invertido | los cuatro casos de la tabla de tarjeta dan bien |
-| Sáb 22 | Lecturas: resumen del mes, consumo de presupuestos, tendencia | ningún agregado mezcla dos monedas |
+| Sáb 22 | Lecturas: resumen del mes, consumo de presupuestos, tendencia | ningún agregado mezcla dos monedas, y una compra en 12 cuotas no aparece en el gasto de su mes (D16) |
 | Dom 23 | Serie de liquidez hacia atrás, próximos vencimientos | el último punto coincide exacto con el saldo de hoy |
 | Lun 24 | Tests de RLS con dos usuarios. Colchón | ningún usuario ve una fila del otro |
 
@@ -286,23 +292,32 @@ Dos advertencias:
 
 ## 10. Estado de los documentos
 
+Revisado el 18 de agosto, con los documentos delante.
+
 | Documento | Estado |
 |---|---|
 | `PLAN-MAESTRO.md` | **este, v0.2** |
-| `HALO-FUNCIONES.md` | ✅ completo |
-| `handoff-v2/ESQUEMA-SQL.md` | ✅ completo — reemplaza a `MODELO-DATOS.md` |
 | `handoff-v2/CLAUDE.md` | ✅ completo |
-| `metricas.sql` | ✅ completo |
-| `datos/` — 4 catálogos | ✅ completo |
-| `MECANICAS.md` v2 | ⏳ pendiente — §4.5, §6 y §10 a reescribir, §8 a ampliar |
-| `FLUJOS.md` v2 | ⏳ pendiente — alta con correo, formulario de tarjeta |
-| `CONTRATOS.md` v2 | ⏳ pendiente — prioridades 3 y 4 pasan a tests de RLS |
-| `PROMPT.md` v2 | ⏳ pendiente — restricciones corregidas |
+| `handoff-v2/ESQUEMA-SQL.md` | ✅ completo — reemplaza a `MODELO-DATOS.md` |
+| `handoff-v2/MECANICAS.md` | ✅ completo — §4.5, §6 y §10 reescritos, cuotas ampliadas |
+| `handoff-v2/FLUJOS.md` | ✅ completo — alta con correo, formulario de tarjeta |
+| `handoff-v2/CONTRATOS.md` | ✅ completo — prioridad 3 pasa a tests de RLS |
+| `handoff-v2/PROMPT.md` | ✅ completo — restricciones corregidas |
+| `handoff-v2/datos/` — 4 catálogos | ✅ completo — reutilizados de v1 + `sys_intereses` |
+| `handoff-v1/` | 🧊 congelado como histórico, con aviso en su README |
+| `HALO-FUNCIONES.md` | ⏳ **pendiente** — inventario funcional para diseño |
+| `metricas.sql` | ⏳ **pendiente** — las nueve vistas del §8 |
 
-**Los cuatro pendientes son el trabajo inmediato.** Hasta que existan, los
-archivos del handoff v1 describen un producto que ya no vamos a construir:
-dicen que funciona sin cuenta, que los datos viven en el navegador y que las
-cuotas no llevan intereses. Un agente que lea esa carpeta construye eso.
+**Los dos pendientes son el trabajo inmediato después del esquema.**
+`metricas.sql` no bloquea nada hasta que haya usuarios, pero la tabla
+`eventos` y la columna `perfiles.invitado_por` ya existen en la migración
+001 precisamente porque **esos números no se pueden calcular
+retroactivamente**.
+
+`handoff-v1/` describe un producto que ya no vamos a construir: dice que
+funciona sin cuenta, que los datos viven en el navegador y que las cuotas
+no llevan intereses. Su README lo advierte en la primera línea. Se
+consulta por el porqué de cada regla, nunca por el qué.
 
 ---
 
@@ -320,13 +335,15 @@ Sobrevive intacto al cambio de arquitectura, porque es dominio y no sustrato:
 6. El importe se guarda positivo; el signo lo da el tipo, en una sola función.
 7. El dinero es `numeric`, nunca `float`.
 8. Los ids de categoría de sistema y los valores de enum son literales.
+9. Una compra en cuotas no es un gasto del mes en que se hizo. Se devenga
+   mes a mes, por vencimiento, con la categoría de la compra.
 
 ---
 
 ## 12. Lo que queda abierto
 
 1. **¿Halo se queda como nombre?** Hay que comprar el dominio antes de
-   octubre.
+   octubre. «Halo Finance» ya lo usan varias fintech.
 2. **¿Cuántas personas en el grupo semilla, y cómo son?** Cambia qué se
    prioriza: diez universitarios con efectivo y Yape no necesitan lo mismo que
    diez profesionales con dos tarjetas. Y determina si las cuotas —la función

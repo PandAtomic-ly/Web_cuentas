@@ -1,0 +1,17 @@
+{
+  "name": "halo",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "catalogos": "node scripts/generar-catalogos.mjs",
+    "db:verificar": "node scripts/verificar-esquema.mjs",
+    "db:reset": "supabase db reset"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.5"
+  },
+  "devDependencies": {
+    "supabase": "^2.115.0"
+  }
+}
