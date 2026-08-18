@@ -1,17 +1,22 @@
 # Halo — Plan maestro
 
 > **Versión 0.2** · 2026-08-17 · reemplaza por completo a la v0.1
-> **Etapa:** 1 de 5 cerrada, salvo las dos preguntas de §12
+> **Etapa:** 1 cerrada · 3 arrancada el 18-08 con el esquema aplicado
 > **Producto:** web de finanzas personales con cuenta, Next.js + Supabase
 
 ```
 PROGRESO DEL PROYECTO
 [✅] Etapa 1: Planificación
-[🔄] Etapa 2: UX/UI            ← aquí estamos
-[ ] Etapa 3: Desarrollo
+[ ] Etapa 2: UX/UI              ← el sistema de diseño empieza el vie 28
+[🔄] Etapa 3: Desarrollo        ← aquí estamos: dominio y esquema primero
 [ ] Etapa 4: Despliegue
 [ ] Etapa 5: Soporte
 ```
+
+> **Las etapas 2 y 3 van al revés de como estaban numeradas**, y es
+> deliberado: §7 dice dominio → esquema → sistema de diseño → pantallas.
+> Empezar por la interfaz es cómo se acaba con reglas de dinero escondidas
+> dentro de un componente, que es la cicatriz que originó este plan.
 
 **Documentos hermanos** — la especificación viva es `handoff-v2/`:
 `handoff-v2/CLAUDE.md` (reglas del repo) ·
@@ -205,7 +210,7 @@ de dos horas sin perder nada.
 | Día | Trabajo | Terminado cuando |
 |---|---|---|
 | Mar 18 | Repo, Supabase CLI, migración 001: tablas, índices, RLS, siembra de catálogos | ✅ las migraciones levantan la base de cero (`db:verificar` en verde, `db:push` aplicado) |
-| Mié 19 | Auth con correo, perfil, flujo de alta. Formato de moneda en TS con tests | dos usuarios de prueba existen y no se ven entre sí |
+| Mié 19 | Auth con correo, perfil, flujo de alta. ~~Formato de moneda en TS con tests~~ ✅ (adelantado el 18) | dos usuarios de prueba existen y no se ven entre sí |
 | Jue 20 | `_aplicar_movimiento(mov, signo)` y crear / editar / borrar | aplicar y revertir se cancelan exactamente |
 | Vie 21 | Ajuste de saldo, transferencias entre monedas, crédito invertido | los cuatro casos de la tabla de tarjeta dan bien |
 | Sáb 22 | Lecturas: resumen del mes, consumo de presupuestos, tendencia | ningún agregado mezcla dos monedas, y una compra en 12 cuotas no aparece en el gasto de su mes (D16) |
