@@ -213,8 +213,8 @@ de dos horas sin perder nada.
 | Mié 19 | Auth con correo, perfil, flujo de alta. Formato de moneda en TS con tests | ✅ dos usuarios de prueba existen y no se ven entre sí (20 tests de RLS en verde). Adelantado al 18 |
 | Jue 20 | `_aplicar_movimiento(mov, signo)` y crear / editar / borrar | ✅ aplicar y revertir se cancelan exactamente (32 tests del motor). Adelantado al 19 |
 | Vie 21 | ~~Ajuste de saldo, transferencias entre monedas, crédito invertido~~ | ✅ los cuatro casos de la tabla de tarjeta dan bien. Adelantado al 19 |
-| Sáb 22 | Lecturas: resumen del mes, consumo de presupuestos, tendencia | ningún agregado mezcla dos monedas, y una compra en 12 cuotas no aparece en el gasto de su mes (D16) |
-| Dom 23 | Serie de liquidez hacia atrás, próximos vencimientos | el último punto coincide exacto con el saldo de hoy |
+| Sáb 22 | Lecturas: resumen del mes, consumo de presupuestos, tendencia | ✅ ningún agregado mezcla dos monedas, y una compra en 12 cuotas no aparece en el gasto de su mes (D16). Adelantado al 19 |
+| Dom 23 | Serie de liquidez hacia atrás, próximos vencimientos | ✅ el último punto coincide exacto con el saldo de hoy. Adelantado al 19 |
 | Lun 24 | Tests de RLS con dos usuarios. Colchón | ningún usuario ve una fila del otro |
 
 ### Semana 2 — 25 al 31 de agosto · cuotas y diseño
