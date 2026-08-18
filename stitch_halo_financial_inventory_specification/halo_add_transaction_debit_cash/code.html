@@ -1,0 +1,354 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Add Transaction - Halo Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "apple-red": "#FF453A",
+                    "primary-fixed": "#d6e3ff",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e4e2e4",
+                    "on-primary-container": "#002957",
+                    "primary": "#aac7ff",
+                    "apple-green": "#30D158",
+                    "on-primary-fixed-variant": "#00468d",
+                    "surface-dim": "#131315",
+                    "on-secondary": "#003910",
+                    "on-secondary-fixed-variant": "#00531a",
+                    "surface": "#131315",
+                    "surface-container-high": "#2a2a2c",
+                    "inverse-primary": "#005db8",
+                    "surface-container-highest": "#353437",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdad5",
+                    "text-secondary": "#AEAEB2",
+                    "surface-container-low": "#1b1b1d",
+                    "on-tertiary-fixed-variant": "#930007",
+                    "secondary": "#47e266",
+                    "secondary-container": "#09bf49",
+                    "surface-container-lowest": "#0e0e10",
+                    "surface-container": "#1f1f21",
+                    "secondary-fixed-dim": "#47e266",
+                    "surface-elevated": "#2C2C2E",
+                    "background": "#131315",
+                    "secondary-fixed": "#6cff82",
+                    "tertiary-container": "#ff5447",
+                    "on-secondary-fixed": "#002106",
+                    "outline-variant": "#414754",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#410001",
+                    "apple-orange": "#FF9F0A",
+                    "tertiary-fixed-dim": "#ffb4aa",
+                    "tertiary": "#ffb4aa",
+                    "surface-overlay": "#3A3A3C",
+                    "on-tertiary": "#690004",
+                    "surface-bright": "#39393b",
+                    "inverse-on-surface": "#303032",
+                    "outline": "#8b91a0",
+                    "primary-container": "#3e90ff",
+                    "surface-variant": "#353437",
+                    "text-primary": "#FFFFFF",
+                    "surface-base": "#1C1C1E",
+                    "apple-blue": "#0A84FF",
+                    "on-surface": "#e4e2e4",
+                    "on-primary-fixed": "#001b3e",
+                    "on-primary": "#003064",
+                    "on-tertiary-container": "#5c0003",
+                    "surface-tint": "#aac7ff",
+                    "error-container": "#93000a",
+                    "on-background": "#e4e2e4",
+                    "on-surface-variant": "#c0c6d6",
+                    "primary-fixed-dim": "#aac7ff",
+                    "on-secondary-container": "#004615"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "touch-target": "44px",
+                    "stack-sm": "0.75rem",
+                    "section-gap": "2.5rem",
+                    "stack-md": "1.25rem",
+                    "margin-mobile": "1.25rem",
+                    "gutter": "1.5rem",
+                    "stack-xs": "0.25rem",
+                    "margin-desktop": "4rem"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "label-numeric": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "label-caps": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "30px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "15px",
+                            {
+                                    "lineHeight": "21px",
+                                    "letterSpacing": "0",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "17px",
+                            {
+                                    "lineHeight": "24px",
+                                    "letterSpacing": "0",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "34px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "34px",
+                            {
+                                    "lineHeight": "41px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-numeric": [
+                            "17px",
+                            {
+                                    "lineHeight": "22px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "25px",
+                                    "letterSpacing": "0",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "19px",
+                            {
+                                    "lineHeight": "26px",
+                                    "letterSpacing": "0",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.06em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        /* Custom styles for specific interactions */
+        .glass-panel {
+            background: rgba(44, 44, 46, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .toggle-active {
+            background-color: #0A84FF;
+            color: #FFFFFF;
+        }
+        .toggle-inactive {
+            background-color: #2C2C2E;
+            color: #AEAEB2;
+        }
+        /* Hide scrollbar for category selector */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface-base text-text-primary min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Top Navigation (Mobile) -->
+<header class="flex justify-between items-center px-margin-mobile h-touch-target sticky top-0 z-50 glass-panel md:hidden border-b border-outline-variant/10 shadow-none">
+<button aria-label="Cancel" class="text-apple-blue flex items-center justify-center w-touch-target h-touch-target">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<h1 class="text-headline-sm-mobile font-headline-sm-mobile text-text-primary">Add Transaction</h1>
+<button aria-label="Save" class="text-apple-blue flex items-center justify-center w-touch-target h-touch-target font-semibold">
+            Save
+        </button>
+</header>
+<!-- Top Navigation (Desktop) -->
+<header class="hidden md:flex justify-between items-center px-margin-desktop h-touch-target sticky top-0 z-50 glass-panel border-b border-outline-variant/10 shadow-none">
+<div class="flex items-center gap-stack-md">
+<button aria-label="Cancel" class="text-apple-blue flex items-center justify-center w-touch-target h-touch-target">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-text-primary">New Transaction</h1>
+</div>
+</header>
+<main class="flex-grow flex justify-center py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-3 gap-stack-md lg:gap-gutter">
+<!-- Main Content Area -->
+<div class="flex flex-col gap-section-gap lg:col-span-3 max-w-4xl mx-auto">
+<!-- Type Toggle & Amount -->
+<div class="flex flex-col gap-stack-md items-center">
+<!-- Type Toggle -->
+<div class="flex bg-surface-elevated rounded-xl p-1 border border-surface-overlay/50 w-full max-w-md">
+<button aria-pressed="false" class="flex-1 py-2 text-center rounded-lg font-semibold toggle-inactive hover:bg-surface-overlay transition-colors">Income</button>
+<button aria-pressed="true" class="flex-1 py-2 text-center rounded-lg font-semibold toggle-active transition-colors shadow-sm">Expense</button>
+<button aria-pressed="false" class="flex-1 py-2 text-center rounded-lg font-semibold toggle-inactive hover:bg-surface-overlay transition-colors">Transfer</button>
+</div>
+<!-- Amount Input -->
+<div class="flex flex-col items-center justify-center py-stack-md w-full">
+<span class="text-text-secondary text-body-sm font-body-sm mb-2">Amount</span>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg-mobile font-headline-lg-mobile md:text-headline-lg md:font-headline-lg text-text-secondary">S/</span>
+<input class="bg-transparent border-none text-center text-5xl md:text-6xl font-bold text-text-primary focus:ring-0 w-full max-w-[300px]" placeholder="0.00" style="font-family: 'Inter', sans-serif; letter-spacing: -0.02em;" type="number" value="3000.00">
+</div>
+</div>
+</div>
+<!-- Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Account Selection -->
+<div class="bg-surface-elevated rounded-xl p-stack-md border border-surface-overlay flex flex-col gap-stack-sm hover:border-outline transition-colors cursor-pointer group"><span class="text-text-secondary text-label-caps font-label-caps uppercase tracking-wider">Account</span><div class="flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-apple-blue/20 flex items-center justify-center text-apple-blue"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span></div><div><p class="text-body-md font-body-md text-text-primary font-medium">Main Checking</p><p class="text-body-sm font-body-sm text-text-secondary">Debit Account</p></div></div><span class="material-symbols-outlined text-text-secondary group-hover:text-text-primary transition-colors">chevron_right</span></div></div>
+<!-- Date Selection -->
+<div class="bg-surface-elevated rounded-xl p-stack-md border border-surface-overlay flex flex-col gap-stack-sm hover:border-outline transition-colors cursor-pointer group">
+<span class="text-text-secondary text-label-caps font-label-caps uppercase tracking-wider">Date</span>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-overlay flex items-center justify-center text-text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+</div>
+<div>
+<p class="text-body-md font-body-md text-text-primary font-medium">Today</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Oct 24, 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Category Selection -->
+<div class="bg-surface-elevated rounded-xl p-stack-md border border-surface-overlay flex flex-col gap-stack-sm md:col-span-2">
+<span class="text-text-secondary text-label-caps font-label-caps uppercase tracking-wider">Category</span>
+<div class="flex overflow-x-auto gap-stack-sm pb-2 no-scrollbar">
+<!-- Selected Category -->
+<div class="flex flex-col items-center gap-1 min-w-[70px] cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-apple-orange/20 border-2 border-apple-orange flex items-center justify-center text-apple-orange shadow-[0_0_10px_rgba(255,159,10,0.3)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<span class="text-body-sm font-body-sm text-apple-orange font-medium">Food</span>
+</div>
+<!-- Unselected Categories -->
+<div class="flex flex-col items-center gap-1 min-w-[70px] cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="w-14 h-14 rounded-full bg-surface-overlay flex items-center justify-center text-text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<span class="text-body-sm font-body-sm text-text-secondary">Transport</span>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[70px] cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="w-14 h-14 rounded-full bg-surface-overlay flex items-center justify-center text-text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</div>
+<span class="text-body-sm font-body-sm text-text-secondary">Shopping</span>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[70px] cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="w-14 h-14 rounded-full bg-surface-overlay flex items-center justify-center text-text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="text-body-sm font-body-sm text-text-secondary">Utilities</span>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[70px] cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="w-14 h-14 rounded-full bg-surface-overlay border border-dashed border-outline-variant flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<span class="text-body-sm font-body-sm text-text-secondary">More</span>
+</div>
+</div>
+</div>
+<!-- Notes & Tags -->
+<div class="bg-surface-elevated rounded-xl p-stack-md border border-surface-overlay flex flex-col gap-stack-md md:col-span-2">
+<div>
+<label class="text-text-secondary text-label-caps font-label-caps uppercase tracking-wider mb-2 block">Note</label>
+<input class="w-full bg-surface-base border border-surface-overlay rounded-lg px-3 py-2 text-body-md font-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-apple-blue focus:ring-1 focus:ring-apple-blue transition-all" placeholder="Add a description..." type="text">
+</div>
+<div>
+<label class="text-text-secondary text-label-caps font-label-caps uppercase tracking-wider mb-2 block">Tags</label>
+<div class="flex gap-2 flex-wrap">
+<span class="px-3 py-1 rounded-full bg-surface-overlay text-body-sm font-body-sm text-text-primary cursor-pointer hover:bg-outline-variant transition-colors">#dinner</span>
+<span class="px-3 py-1 rounded-full bg-surface-overlay text-body-sm font-body-sm text-text-primary cursor-pointer hover:bg-outline-variant transition-colors">#business</span>
+<button class="px-3 py-1 rounded-full border border-dashed border-outline-variant text-body-sm font-body-sm text-text-secondary flex items-center gap-1 hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Tag
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<div class="flex mt-stack-md justify-center"><button class="w-full max-w-md mx-auto bg-apple-blue text-text-primary px-10 py-4 rounded-xl font-headline-sm font-semibold hover:bg-opacity-90 transition-all shadow-[0_0_20px_rgba(10,132,255,0.4)] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">check_circle</span>
+    Save Transaction
+  </button></div></div>
+<!-- Sidebar Area -->
+<!-- Bottom Spacer for mobile -->
+<div class="h-24 md:hidden col-span-1 lg:col-span-3"></div>
+</div>
+</main>
+<!-- Bottom Action Area (Mobile) -->
+<div class="fixed bottom-0 left-0 w-full p-margin-mobile glass-panel border-t border-outline-variant/10 md:hidden z-50">
+<button class="w-full bg-apple-blue text-text-primary py-3 rounded-xl font-headline-sm-mobile text-headline-sm-mobile font-semibold hover:bg-opacity-90 transition-colors shadow-[0_0_15px_rgba(10,132,255,0.3)]">
+            Save Transaction
+        </button>
+</div>
+
+
+</body></html>

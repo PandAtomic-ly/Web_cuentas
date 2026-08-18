@@ -1,0 +1,414 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Halo Finance - Credit Card Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "apple-red": "#FF453A",
+                        "primary-fixed": "#d6e3ff",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e4e2e4",
+                        "on-primary-container": "#002957",
+                        "primary": "#aac7ff",
+                        "apple-green": "#30D158",
+                        "on-primary-fixed-variant": "#00468d",
+                        "surface-dim": "#131315",
+                        "on-secondary": "#003910",
+                        "on-secondary-fixed-variant": "#00531a",
+                        "surface": "#131315",
+                        "surface-container-high": "#2a2a2c",
+                        "inverse-primary": "#005db8",
+                        "surface-container-highest": "#353437",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdad5",
+                        "text-secondary": "#AEAEB2",
+                        "surface-container-low": "#1b1b1d",
+                        "on-tertiary-fixed-variant": "#930007",
+                        "secondary": "#47e266",
+                        "secondary-container": "#09bf49",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-container": "#1f1f21",
+                        "secondary-fixed-dim": "#47e266",
+                        "surface-elevated": "#2C2C2E",
+                        "background": "#131315",
+                        "secondary-fixed": "#6cff82",
+                        "tertiary-container": "#ff5447",
+                        "on-secondary-fixed": "#002106",
+                        "outline-variant": "#414754",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#410001",
+                        "apple-orange": "#FF9F0A",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "tertiary": "#ffb4aa",
+                        "surface-overlay": "#3A3A3C",
+                        "on-tertiary": "#690004",
+                        "surface-bright": "#39393b",
+                        "inverse-on-surface": "#303032",
+                        "outline": "#8b91a0",
+                        "primary-container": "#3e90ff",
+                        "surface-variant": "#353437",
+                        "text-primary": "#FFFFFF",
+                        "surface-base": "#1C1C1E",
+                        "apple-blue": "#0A84FF",
+                        "on-surface": "#e4e2e4",
+                        "on-primary-fixed": "#001b3e",
+                        "on-primary": "#003064",
+                        "on-tertiary-container": "#5c0003",
+                        "surface-tint": "#aac7ff",
+                        "error-container": "#93000a",
+                        "on-background": "#e4e2e4",
+                        "on-surface-variant": "#c0c6d6",
+                        "primary-fixed-dim": "#aac7ff",
+                        "on-secondary-container": "#004615"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target": "44px",
+                        "stack-sm": "0.75rem",
+                        "section-gap": "2.5rem",
+                        "stack-md": "1.25rem",
+                        "margin-mobile": "1.25rem",
+                        "gutter": "1.5rem",
+                        "stack-xs": "0.25rem",
+                        "margin-desktop": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-numeric": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["15px", { "lineHeight": "21px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["17px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-numeric": ["17px", { "lineHeight": "22px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "25px", "letterSpacing": "0", "fontWeight": "600" }],
+                        "body-lg": ["19px", { "lineHeight": "26px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(44, 44, 46, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-inner-glow {
+            box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-text-primary min-h-screen font-body-md flex">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/10 bg-surface-container-low py-stack-md px-gutter z-40">
+<div class="mb-section-gap">
+<h1 class="text-headline-md font-headline-md font-bold text-text-primary">Halo Finance</h1>
+<p class="text-body-sm font-body-sm text-text-secondary">Premium Wealth Management</p>
+</div>
+<ul class="flex flex-col space-y-stack-sm flex-grow">
+<li class="group">
+<a class="flex items-center space-x-3 p-2 rounded-lg text-text-secondary font-medium hover:bg-surface-bright/50 hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+</li>
+<li class="group">
+<a class="flex items-center space-x-3 p-2 rounded-lg text-text-secondary font-medium hover:bg-surface-bright/50 hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-body-md font-body-md">Transactions</span>
+</a>
+</li>
+<li class="group">
+<a class="flex items-center space-x-3 p-2 rounded-lg text-apple-blue font-semibold border-r-2 border-apple-blue active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="text-body-md font-body-md">Accounts</span>
+</a>
+</li>
+<li class="group">
+<a class="flex items-center space-x-3 p-2 rounded-lg text-text-secondary font-medium hover:bg-surface-bright/50 hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="pie_chart">pie_chart</span>
+<span class="text-body-md font-body-md">Budgets</span>
+</a>
+</li>
+<li class="group">
+<a class="flex items-center space-x-3 p-2 rounded-lg text-text-secondary font-medium hover:bg-surface-bright/50 hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="text-body-md font-body-md">Statistics</span>
+</a>
+</li>
+</ul>
+<button class="w-full bg-apple-blue text-text-primary py-3 rounded-lg font-body-md btn-inner-glow hover:opacity-90 transition-opacity mt-auto flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+            Add Transaction
+        </button>
+</nav>
+<!-- Main Content Area -->
+<main class="w-full md:ml-64 flex flex-col relative min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-touch-target px-margin-mobile md:px-margin-desktop w-full bg-surface/70 backdrop-blur-xl border-b border-outline-variant/10 sticky top-0 z-50">
+<div class="flex items-center space-x-4">
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-headline-sm font-headline-sm font-bold text-text-primary hidden md:block">Halo Finance</h2>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-elevated border border-outline-variant/30 rounded-full py-1.5 pl-4 pr-10 text-body-sm font-body-sm text-text-primary focus:outline-none focus:border-apple-blue focus:ring-1 focus:ring-apple-blue transition-all w-64" placeholder="Search..." type="text">
+<span class="material-symbols-outlined absolute right-3 top-1.5 text-text-secondary">search</span>
+</div>
+<button class="text-text-secondary hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-text-secondary hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-elevated border border-outline-variant/30 overflow-hidden ml-2">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A macro shot of a sleek, minimalist metallic sphere reflecting a dark, ambient blue and obsidian environment. High-contrast lighting, sharp focus, premium tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu5-bZiRm_RED5r6osK_yzsoBSwyrP6tZ9eS1b9KDlc6LRYMKwysZ92bd9q52Yg-Og421j_8WI-k3L2bBX8NH2Il-0PIMJp3pi0riNMPSgwjjCFSMtkSlpcj6q5dH6Sp5Sp3eQEomVtYVSUNsHUneX9YhDJC6HmvJUu9ptCH-3t5eaDAT0LlIkM5Uk_BYKyo8PxplUkWJkfyk0joikx5cb7Dv34R27789XPOoD5TcYsizoBGVNk4Vi9A">
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-7xl mx-auto w-full flex-grow space-y-section-gap pb-24 md:pb-margin-desktop">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md">
+<div>
+<div class="flex items-center gap-2 text-text-secondary mb-2">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<a class="text-body-sm font-body-sm hover:text-text-primary transition-colors" href="#">Back to Accounts</a>
+</div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-text-primary">Obsidian Reserve Card</h1>
+<p class="text-body-md font-body-md text-text-secondary mt-1">•••• •••• •••• 4209</p>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-lg bg-surface-elevated text-apple-blue border border-outline-variant/30 font-body-md text-body-md hover:bg-surface-overlay transition-colors">
+                        Add Purchase
+                    </button>
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-lg bg-apple-blue text-text-primary font-body-md text-body-md btn-inner-glow hover:bg-blue-600 transition-colors">
+                        Pay Card
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-stack-md">
+<!-- Summary Card (Top Left Bento) -->
+<div class="md:col-span-8 glass-panel rounded-xl p-stack-md flex flex-col justify-between relative overflow-hidden">
+<!-- Subtle background decoration -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-apple-blue/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-body-lg font-body-lg text-text-secondary mb-1">Current Debt</h3>
+<div class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-text-primary font-label-numeric">-$12,450.00</div>
+</div>
+<div class="p-2 bg-surface-overlay rounded-lg">
+<span class="material-symbols-outlined text-apple-blue">credit_card</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 border-t border-outline-variant/20 pt-stack-sm mt-auto">
+<div>
+<p class="text-body-sm font-body-sm text-text-secondary mb-1">Available Credit</p>
+<p class="text-body-md font-body-md text-text-primary font-label-numeric">$37,550.00</p>
+<div class="w-full bg-surface-overlay h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-apple-blue h-full rounded-full" style="width: 25%"></div>
+</div>
+</div>
+<div>
+<p class="text-body-sm font-body-sm text-text-secondary mb-1">Next Payment Date</p>
+<p class="text-body-md font-body-md text-apple-orange font-semibold flex items-center gap-1">
+                                Oct 24, 2023 
+                                <span class="material-symbols-outlined text-sm">warning</span>
+</p>
+<p class="text-label-caps font-label-caps text-text-secondary mt-1">IN 3 DAYS</p>
+</div>
+</div>
+</div>
+<!-- Quick Stats (Top Right Bento) -->
+<div class="md:col-span-4 flex flex-col gap-stack-md">
+<div class="glass-panel rounded-xl p-stack-md flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-apple-green/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-apple-green text-sm">trending_down</span>
+</div>
+<h3 class="text-body-sm font-body-sm text-text-secondary">Interest Saved</h3>
+</div>
+<p class="text-headline-sm font-headline-sm font-label-numeric text-text-primary">$450.00</p>
+</div>
+<div class="glass-panel rounded-xl p-stack-md flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-apple-blue/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-apple-blue text-sm">inventory_2</span>
+</div>
+<h3 class="text-body-sm font-body-sm text-text-secondary">Active Plans</h3>
+</div>
+<p class="text-headline-sm font-headline-sm font-label-numeric text-text-primary">3</p>
+</div>
+</div>
+<!-- Active Installments List (Bottom Left Bento) -->
+<div class="md:col-span-7 glass-panel rounded-xl p-stack-md flex flex-col">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="text-headline-sm font-headline-sm text-text-primary">Active Installments</h3>
+<button class="text-body-sm font-body-sm text-apple-blue hover:underline">View All</button>
+</div>
+<div class="space-y-4 flex-grow overflow-y-auto pr-2">
+<!-- Installment Item 1 -->
+<div class="p-4 rounded-lg bg-surface-base border border-outline-variant/20 hover:border-apple-blue/50 transition-colors cursor-pointer relative overflow-hidden group">
+<!-- Active indicator -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-apple-blue"></div>
+<div class="flex justify-between items-start mb-3 pl-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-overlay flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-text-primary">laptop_mac</span>
+</div>
+<div>
+<h4 class="text-body-md font-body-md text-text-primary font-medium">MacBook Pro 16"</h4>
+<p class="text-body-sm font-body-sm text-text-secondary">Apple Store</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-body-md font-body-md text-text-primary font-label-numeric">-$2,499.00</p>
+<p class="text-label-caps font-label-caps text-text-secondary mt-1">TOTAL</p>
+</div>
+</div>
+<div class="pl-2">
+<div class="flex justify-between text-body-sm font-body-sm text-text-secondary mb-1.5">
+<span>Progress: 4 of 12 months</span>
+<span class="font-label-numeric">33%</span>
+</div>
+<div class="w-full bg-surface-overlay h-1.5 rounded-full overflow-hidden">
+<div class="bg-apple-blue h-full rounded-full" style="width: 33%"></div>
+</div>
+</div>
+</div>
+<!-- Installment Item 2 -->
+<div class="p-4 rounded-lg bg-surface-base border border-outline-variant/20 hover:border-apple-blue/50 transition-colors cursor-pointer pl-4">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-overlay flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-text-primary">weekend</span>
+</div>
+<div>
+<h4 class="text-body-md font-body-md text-text-primary font-medium">Living Room Sofa</h4>
+<p class="text-body-sm font-body-sm text-text-secondary">West Elm</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-body-md font-body-md text-text-primary font-label-numeric">-$1,850.00</p>
+<p class="text-label-caps font-label-caps text-text-secondary mt-1">TOTAL</p>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm font-body-sm text-text-secondary mb-1.5">
+<span>Progress: 2 of 6 months</span>
+<span class="font-label-numeric">33%</span>
+</div>
+<div class="w-full bg-surface-overlay h-1.5 rounded-full overflow-hidden">
+<div class="bg-text-secondary h-full rounded-full" style="width: 33%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Payment Schedule Details (Bottom Right Bento) -->
+<div class="md:col-span-5 glass-panel rounded-xl p-stack-md flex flex-col">
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-stack-md">Payment Schedule</h3>
+<div class="mb-6 p-4 rounded-lg bg-apple-blue/5 border border-apple-blue/20">
+<p class="text-body-sm font-body-sm text-apple-blue mb-1">Selected Plan</p>
+<p class="text-body-md font-body-md text-text-primary font-medium">MacBook Pro 16"</p>
+<div class="mt-3 flex justify-between items-end">
+<div>
+<p class="text-label-caps font-label-caps text-text-secondary">MONTHLY PAYMENT</p>
+<p class="text-headline-sm font-headline-sm text-text-primary font-label-numeric mt-1">$208.25</p>
+</div>
+<span class="px-2.5 py-1 rounded bg-apple-green/20 text-apple-green text-label-caps font-label-caps">0% APR</span>
+</div>
+</div>
+<div class="relative flex-grow">
+<!-- Vertical Timeline Line -->
+<div class="absolute left-3.5 top-2 bottom-2 w-px bg-outline-variant/30"></div>
+<div class="space-y-4 relative z-10">
+<!-- Paid Installment -->
+<div class="flex gap-4 items-start opacity-50">
+<div class="w-7 h-7 rounded-full bg-surface-overlay border border-outline-variant/50 flex items-center justify-center shrink-0 mt-0.5 z-10">
+<span class="material-symbols-outlined text-text-primary text-xs">check</span>
+</div>
+<div class="flex-grow flex justify-between items-center">
+<div>
+<p class="text-body-sm font-body-sm text-text-primary font-medium">Month 3</p>
+<p class="text-label-caps font-label-caps text-text-secondary">SEP 24, 2023</p>
+</div>
+<p class="text-body-sm font-body-sm text-text-secondary font-label-numeric">-$208.25</p>
+</div>
+</div>
+<!-- Pending Installment (Current) -->
+<div class="flex gap-4 items-start">
+<div class="w-7 h-7 rounded-full bg-apple-blue flex items-center justify-center shrink-0 mt-0.5 z-10 shadow-[0_0_10px_rgba(10,132,255,0.4)]">
+<div class="w-2 h-2 rounded-full bg-text-primary"></div>
+</div>
+<div class="flex-grow flex justify-between items-center">
+<div>
+<p class="text-body-md font-body-md text-apple-blue font-semibold">Month 4</p>
+<p class="text-label-caps font-label-caps text-text-secondary">OCT 24, 2023</p>
+</div>
+<div class="text-right">
+<p class="text-body-md font-body-md text-text-primary font-label-numeric font-semibold">-$208.25</p>
+<p class="text-label-caps font-label-caps text-apple-orange mt-0.5">DUE IN 3 DAYS</p>
+</div>
+</div>
+</div>
+<!-- Future Installment -->
+<div class="flex gap-4 items-start">
+<div class="w-7 h-7 rounded-full bg-surface-base border border-outline-variant/50 flex items-center justify-center shrink-0 mt-0.5 z-10">
+</div>
+<div class="flex-grow flex justify-between items-center">
+<div>
+<p class="text-body-sm font-body-sm text-text-primary">Month 5</p>
+<p class="text-label-caps font-label-caps text-text-secondary">NOV 24, 2023</p>
+</div>
+<p class="text-body-sm font-body-sm text-text-primary font-label-numeric">-$208.25</p>
+</div>
+</div>
+<!-- Future Installment -->
+<div class="flex gap-4 items-start">
+<div class="w-7 h-7 rounded-full bg-surface-base border border-outline-variant/50 flex items-center justify-center shrink-0 mt-0.5 z-10">
+</div>
+<div class="flex-grow flex justify-between items-center">
+<div>
+<p class="text-body-sm font-body-sm text-text-primary">Month 6</p>
+<p class="text-label-caps font-label-caps text-text-secondary">DEC 24, 2023</p>
+</div>
+<p class="text-body-sm font-body-sm text-text-primary font-label-numeric">-$208.25</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

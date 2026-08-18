@@ -1,0 +1,330 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Halo - Budgets</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "apple-blue": "#0A84FF",
+                        "outline": "#8b91a0",
+                        "inverse-surface": "#e4e2e4",
+                        "surface-container-high": "#2a2a2c",
+                        "surface": "#131315",
+                        "tertiary-container": "#ff5447",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed-dim": "#aac7ff",
+                        "primary": "#aac7ff",
+                        "background": "#131315",
+                        "secondary-fixed-dim": "#47e266",
+                        "outline-variant": "#414754",
+                        "surface-dim": "#131315",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#00468d",
+                        "on-surface-variant": "#c0c6d6",
+                        "on-primary": "#003064",
+                        "surface-container-highest": "#353437",
+                        "surface-overlay": "#3A3A3C",
+                        "on-tertiary-fixed-variant": "#930007",
+                        "surface-container": "#1f1f21",
+                        "apple-green": "#30D158",
+                        "on-secondary-fixed-variant": "#00531a",
+                        "surface-container-lowest": "#0e0e10",
+                        "secondary-container": "#09bf49",
+                        "on-tertiary": "#690004",
+                        "surface-variant": "#353437",
+                        "surface-elevated": "#2C2C2E",
+                        "on-primary-fixed": "#001b3e",
+                        "tertiary": "#ffb4aa",
+                        "surface-tint": "#aac7ff",
+                        "surface-bright": "#39393b",
+                        "on-surface": "#e4e2e4",
+                        "on-secondary-container": "#004615",
+                        "inverse-on-surface": "#303032",
+                        "apple-red": "#FF453A",
+                        "inverse-primary": "#005db8",
+                        "on-secondary": "#003910",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#d6e3ff",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "apple-orange": "#FF9F0A",
+                        "on-primary-container": "#002957",
+                        "text-secondary": "#AEAEB2",
+                        "on-secondary-fixed": "#002106",
+                        "secondary-fixed": "#6cff82",
+                        "on-background": "#e4e2e4",
+                        "secondary": "#47e266",
+                        "surface-base": "#1C1C1E",
+                        "surface-container-low": "#1b1b1d",
+                        "on-tertiary-fixed": "#410001",
+                        "on-tertiary-container": "#5c0003",
+                        "text-primary": "#FFFFFF",
+                        "primary-container": "#3e90ff",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#ffdad5"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "section-gap": "2.5rem",
+                        "stack-xs": "0.25rem",
+                        "touch-target": "44px",
+                        "stack-md": "1.25rem",
+                        "margin-mobile": "1.25rem",
+                        "stack-sm": "0.75rem",
+                        "margin-desktop": "4rem",
+                        "gutter": "1.5rem"
+                    },
+                    fontFamily: {
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-numeric": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-sm": ["15px", { lineHeight: "21px", letterSpacing: "0", fontWeight: "400" }],
+                        "headline-sm": ["20px", { lineHeight: "25px", letterSpacing: "0", fontWeight: "600" }],
+                        "headline-lg": ["34px", { lineHeight: "41px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "body-md": ["17px", { lineHeight: "24px", letterSpacing: "0", fontWeight: "400" }],
+                        "label-numeric": ["17px", { lineHeight: "22px", fontWeight: "600" }],
+                        "body-lg": ["19px", { lineHeight: "26px", letterSpacing: "0", fontWeight: "400" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.06em", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        body { background-color: #131315; color: #FFFFFF; }
+        .glass-panel {
+            background: rgba(44, 44, 46, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .progress-bar-bg { background-color: #3A3A3C; }
+        .progress-bar-fill { background-color: #0A84FF; }
+        .progress-bar-fill.warning { background-color: #FF9F0A; }
+        .progress-bar-fill.danger { background-color: #FF453A; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden font-body-md text-body-md bg-background text-text-primary antialiased">
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 border-r border-white/10 bg-surface-base py-stack-md px-4 gap-stack-sm z-40">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-apple-blue flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">diamond</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-black text-apple-blue leading-none">Halo</h1>
+<p class="font-label-caps text-label-caps text-text-secondary">Premium Finance</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-apple-blue transition-colors">dashboard</span>
+<span class="font-label-numeric text-label-numeric">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-apple-blue transition-colors">receipt_long</span>
+<span class="font-label-numeric text-label-numeric">Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-apple-blue transition-colors">account_balance_wallet</span>
+<span class="font-label-numeric text-label-numeric">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-apple-blue bg-apple-blue/10 active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pie_chart</span>
+<span class="font-label-numeric text-label-numeric">Budgets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-apple-blue transition-colors">analytics</span>
+<span class="font-label-numeric text-label-numeric">Statistics</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<button class="w-full py-3 px-4 rounded-lg bg-apple-blue/10 text-apple-blue font-headline-sm text-headline-sm hover:bg-apple-blue/20 transition-colors border border-apple-blue/20">
+                Upgrade to Pro
+            </button>
+<div class="border-t border-white/10 pt-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-numeric text-label-numeric">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-numeric text-label-numeric">Sign Out</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 relative h-screen overflow-y-auto">
+<!-- TopNavBar -->
+<header class="w-full h-16 sticky top-0 bg-background/70 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-gutter z-50">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle (hidden on desktop) -->
+<button class="md:hidden text-text-primary p-2 -ml-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-text-primary tracking-tight hidden md:block">Halo</div>
+</div>
+<!-- Search Bar on Left (relative to right side items) -->
+<div class="flex-1 max-w-md mx-4 hidden md:block">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary group-focus-within:text-apple-blue transition-colors">search</span>
+<input class="w-full bg-surface-elevated border border-white/10 rounded-full py-2 pl-10 pr-4 text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-apple-blue focus:ring-1 focus:ring-apple-blue transition-all" placeholder="Search..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full text-text-secondary hover:bg-white/5 hover:text-text-primary transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full text-text-secondary hover:bg-white/5 hover:text-text-primary transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full ml-2 border border-white/10 overflow-hidden cursor-pointer hover:border-apple-blue transition-colors">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A highly detailed close-up portrait of a professional individual in a dimly lit, modern environment. High contrast, obsidian and neon aesthetic, premium corporate styling, soft blue rim light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHbbdOGssfkowhJgSG-cGHW7FOt4yom5LkKx1uklbLa9L9bLvlZzsKGo2hujl8hP9MqySA0yiRH5dDVWdrQM-4KKwid3oh9tDZ4Mkc8wG0apEqlwkdOonHFjgHP9ApGIjOGx_cfPUfsEgOGQ9AY1omTELV2dk9g1w1K_fRC6UTkBMK5v8z91wPVAywZ2cHNk3QZ_SD-bBK34yaCOFEhYWOXb7zDiQUVnsZ2HzxT373zsOVj0EGLIvshQ">
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-[1200px] mx-auto pb-32">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-section-gap">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary mb-1">Budgets</h2>
+<p class="font-body-lg text-body-lg text-text-secondary">Track your spending habits</p>
+</div>
+<button class="bg-apple-blue hover:bg-blue-600 text-white font-headline-sm text-headline-sm px-6 py-3 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95 shadow-[0_0_15px_rgba(10,132,255,0.3)] min-h-[44px]">
+<span class="material-symbols-outlined">add</span>
+                    Create Budget
+                </button>
+</div>
+<!-- Total Budget Summary Card (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-section-gap">
+<div class="md:col-span-2 glass-panel rounded-xl p-8 flex flex-col justify-center relative overflow-hidden group">
+<!-- Subtle background glow -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-apple-blue/5 rounded-full blur-3xl group-hover:bg-apple-blue/10 transition-all duration-700"></div>
+<div class="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
+<div class="flex-1 w-full">
+<h3 class="font-headline-sm text-headline-sm text-text-secondary mb-2">Total Monthly Budget</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary">$2,840.50</span>
+<span class="font-body-md text-body-md text-text-secondary">spent of $4,500.00</span>
+</div>
+<!-- High-contrast linear progress -->
+<div class="w-full h-3 rounded-full progress-bar-bg overflow-hidden border border-white/5">
+<div class="h-full progress-bar-fill rounded-full" style="width: 63%;"></div>
+</div>
+<div class="flex justify-between mt-3 font-label-caps text-label-caps text-text-secondary">
+<span>63% Used</span>
+<span>$1,659.50 Remaining</span>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-center items-center text-center">
+<div class="w-16 h-16 rounded-full bg-surface-elevated flex items-center justify-center mb-4 border border-white/10">
+<span class="material-symbols-outlined text-apple-green text-3xl">trending_up</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary mb-1">On Track</h4>
+<p class="font-body-sm text-body-sm text-text-secondary">You are spending 12% less than last month.</p>
+</div>
+</div>
+<!-- Budget Categories Grid -->
+<h3 class="font-headline-md text-headline-md text-text-primary mb-6">Categories</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1: Food & Dining (Healthy) -->
+<div class="glass-panel rounded-xl p-6 hover:border-apple-blue/50 transition-colors duration-300 cursor-pointer group">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-elevated flex items-center justify-center border border-white/10 group-hover:bg-apple-blue/10 transition-colors">
+<span class="material-symbols-outlined text-apple-blue">restaurant</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-text-primary">Food &amp; Dining</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-text-primary transition-colors">more_horiz</span>
+</div>
+<div class="mb-4 flex items-end justify-between">
+<div>
+<div class="font-label-numeric text-label-numeric text-text-primary">$450.00</div>
+<div class="font-body-sm text-body-sm text-text-secondary">of $600.00</div>
+</div>
+<div class="text-right">
+<div class="font-label-numeric text-label-numeric text-apple-blue">$150.00 left</div>
+</div>
+</div>
+<div class="w-full h-2 rounded-full progress-bar-bg overflow-hidden border border-white/5">
+<div class="h-full progress-bar-fill rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<!-- Card 2: Transport (Warning) -->
+<div class="glass-panel rounded-xl p-6 hover:border-apple-orange/50 transition-colors duration-300 cursor-pointer group">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-elevated flex items-center justify-center border border-white/10 group-hover:bg-apple-orange/10 transition-colors">
+<span class="material-symbols-outlined text-apple-orange">directions_car</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-text-primary">Transport</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-text-primary transition-colors">more_horiz</span>
+</div>
+<div class="mb-4 flex items-end justify-between">
+<div>
+<div class="font-label-numeric text-label-numeric text-text-primary">$280.00</div>
+<div class="font-body-sm text-body-sm text-text-secondary">of $300.00</div>
+</div>
+<div class="text-right">
+<div class="font-label-numeric text-label-numeric text-apple-orange">$20.00 left</div>
+</div>
+</div>
+<div class="w-full h-2 rounded-full progress-bar-bg overflow-hidden border border-white/5">
+<div class="h-full progress-bar-fill warning rounded-full" style="width: 93%;"></div>
+</div>
+</div>
+<!-- Card 3: Shopping (Danger) -->
+<div class="glass-panel rounded-xl p-6 hover:border-apple-red/50 transition-colors duration-300 cursor-pointer group">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-elevated flex items-center justify-center border border-white/10 group-hover:bg-apple-red/10 transition-colors">
+<span class="material-symbols-outlined text-apple-red">shopping_bag</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-text-primary">Shopping</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-text-primary transition-colors">more_horiz</span>
+</div>
+<div class="mb-4 flex items-end justify-between">
+<div>
+<div class="font-label-numeric text-label-numeric text-text-primary">$450.50</div>
+<div class="font-body-sm text-body-sm text-text-secondary">of $400.00</div>
+</div>
+<div class="text-right">
+<div class="font-label-numeric text-label-numeric text-apple-red">-$50.50 over</div>
+</div>
+</div>
+<div class="w-full h-2 rounded-full progress-bar-bg overflow-hidden border border-white/5">
+<div class="h-full progress-bar-fill danger rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

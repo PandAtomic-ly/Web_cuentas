@@ -1,0 +1,391 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Halo Finance - Transactions List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "apple-red": "#FF453A",
+                        "primary-fixed": "#d6e3ff",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e4e2e4",
+                        "on-primary-container": "#002957",
+                        "primary": "#aac7ff",
+                        "apple-green": "#30D158",
+                        "on-primary-fixed-variant": "#00468d",
+                        "surface-dim": "#131315",
+                        "on-secondary": "#003910",
+                        "on-secondary-fixed-variant": "#00531a",
+                        "surface": "#131315",
+                        "surface-container-high": "#2a2a2c",
+                        "inverse-primary": "#005db8",
+                        "surface-container-highest": "#353437",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdad5",
+                        "text-secondary": "#AEAEB2",
+                        "surface-container-low": "#1b1b1d",
+                        "on-tertiary-fixed-variant": "#930007",
+                        "secondary": "#47e266",
+                        "secondary-container": "#09bf49",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-container": "#1f1f21",
+                        "secondary-fixed-dim": "#47e266",
+                        "surface-elevated": "#2C2C2E",
+                        "background": "#131315",
+                        "secondary-fixed": "#6cff82",
+                        "tertiary-container": "#ff5447",
+                        "on-secondary-fixed": "#002106",
+                        "outline-variant": "#414754",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#410001",
+                        "apple-orange": "#FF9F0A",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "tertiary": "#ffb4aa",
+                        "surface-overlay": "#3A3A3C",
+                        "on-tertiary": "#690004",
+                        "surface-bright": "#39393b",
+                        "inverse-on-surface": "#303032",
+                        "outline": "#8b91a0",
+                        "primary-container": "#3e90ff",
+                        "surface-variant": "#353437",
+                        "text-primary": "#FFFFFF",
+                        "surface-base": "#1C1C1E",
+                        "apple-blue": "#0A84FF",
+                        "on-surface": "#e4e2e4",
+                        "on-primary-fixed": "#001b3e",
+                        "on-primary": "#003064",
+                        "on-tertiary-container": "#5c0003",
+                        "surface-tint": "#aac7ff",
+                        "error-container": "#93000a",
+                        "on-background": "#e4e2e4",
+                        "on-surface-variant": "#c0c6d6",
+                        "primary-fixed-dim": "#aac7ff",
+                        "on-secondary-container": "#004615"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target": "44px",
+                        "stack-sm": "0.75rem",
+                        "section-gap": "2.5rem",
+                        "stack-md": "1.25rem",
+                        "margin-mobile": "1.25rem",
+                        "gutter": "1.5rem",
+                        "stack-xs": "0.25rem",
+                        "margin-desktop": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-numeric": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["15px", { "lineHeight": "21px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["17px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-numeric": ["17px", { "lineHeight": "22px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "25px", "letterSpacing": "0", "fontWeight": "600" }],
+                        "body-lg": ["19px", { "lineHeight": "26px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                @apply bg-surface/70 backdrop-blur-xl border border-surface-overlay/50;
+            }
+            .list-item-glass {
+                @apply bg-surface-elevated/40 hover:bg-surface-elevated border border-surface-overlay/30 hover:border-surface-overlay/80 transition-all duration-200;
+            }
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+            .material-symbols-outlined.fill {
+                font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-text-primary font-body-md antialiased min-h-screen flex selection:bg-apple-blue/30">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden glass-panel w-full fixed top-0 z-50 flex justify-between items-center h-touch-target px-margin-mobile border-b-0">
+<div class="text-headline-sm font-headline-sm font-bold text-text-primary">Halo Finance</div>
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-text-primary cursor-pointer hover:opacity-80 transition-opacity">search</span>
+<span class="material-symbols-outlined text-text-primary cursor-pointer hover:opacity-80 transition-opacity">notifications</span>
+<img alt="User avatar" class="w-8 h-8 rounded-full border border-surface-overlay object-cover cursor-pointer hover:opacity-80 transition-opacity" data-alt="A small, circular avatar portrait of a modern professional user, set against a dark premium UI background. The lighting is soft and sophisticated, emphasizing the high-end, obsidian theme of the application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHxz6OJ_HjrSzG-7lh81Ttzt_qXTi961K86mMwx0oZqJ8_YOhtfUwwsppPIreOg3zOsQJK3_pQE9QkR4ATD498tp542GRdJRpEvu-xjG9lagw-slveEj6CeSHMNJRPGE29QfH_HBZcFo4okSup7pex0Wf-QwluzTQQ2LjG6O6rldcqUW3qXGIukKX3EggNw_4At5nnZ0usbKgdRxsLn5hKFcCdfyEugxJffI5boJQTW043Nek5-QuYHg">
+</div>
+</nav>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface/70 backdrop-blur-xl border-r border-outline-variant/10 bg-surface-container-low py-stack-md px-gutter z-40 shadow-none text-body-md font-body-md">
+<div class="mb-section-gap flex items-center gap-stack-sm cursor-pointer hover:opacity-80 transition-opacity">
+<div class="w-10 h-10 rounded-xl bg-apple-blue flex items-center justify-center shadow-[0_0_15px_rgba(10,132,255,0.3)] border border-white/10">
+<span class="material-symbols-outlined text-white font-bold fill">diamond</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-bold text-text-primary tracking-tight">Halo Finance</h1>
+<p class="text-label-caps font-label-caps text-text-secondary uppercase">Premium Wealth Management</p>
+</div>
+</div>
+<ul class="flex flex-col gap-stack-xs flex-grow">
+<li>
+<a class="flex items-center gap-stack-sm px-stack-sm py-2 rounded-lg text-text-secondary font-medium hover:bg-surface-bright/50 hover:text-text-primary transition-colors h-touch-target" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-sm py-2 rounded-lg text-apple-blue font-semibold border-r-2 border-apple-blue bg-surface-bright/20 transition-colors h-touch-target scale-95 duration-150" href="#">
+<span class="material-symbols-outlined fill">receipt_long</span>
+                    Transactions
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-sm py-2 rounded-lg text-text-secondary font-medium hover:bg-surface-bright/50 hover:text-text-primary transition-colors h-touch-target" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                    Accounts
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-sm py-2 rounded-lg text-text-secondary font-medium hover:bg-surface-bright/50 hover:text-text-primary transition-colors h-touch-target" href="#">
+<span class="material-symbols-outlined">pie_chart</span>
+                    Budgets
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-sm py-2 rounded-lg text-text-secondary font-medium hover:bg-surface-bright/50 hover:text-text-primary transition-colors h-touch-target" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+                    Statistics
+                </a>
+</li>
+</ul>
+<button class="w-full h-touch-target mt-auto bg-apple-blue text-white rounded-lg font-semibold flex items-center justify-center gap-stack-xs hover:bg-apple-blue/90 transition-colors shadow-[0_0_20px_rgba(10,132,255,0.2)] border-t border-white/20">
+<span class="material-symbols-outlined">add</span>
+            Add Transaction
+        </button>
+<div class="mt-stack-md flex items-center gap-stack-sm pt-stack-sm border-t border-surface-overlay/30 cursor-pointer hover:bg-surface-bright/20 p-2 rounded-lg transition-colors">
+<img alt="User profile picture" class="w-8 h-8 rounded-full border border-surface-overlay object-cover" data-alt="A small, circular avatar portrait of a modern professional user, set against a dark premium UI background. The lighting is soft and sophisticated, emphasizing the high-end, obsidian theme of the application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTsl2Id7cPhGSFqPq-XenyVkZ7VTQsB71PZQ1cpfl7wXk1CBopXDWvi4y1SqyMK9Udcd1Vk7d18xd2hjgnYpqXwPrFQhmuWwDGpP9vZoT8S1FOlovmh74-0sOaUsi-_dsJRAOD1m-LQa0IB0xzAof41ViOocjnJUkJu2DRJsfXmBOskT0EmCpxzojCP1YBEqXXI-GbSNTzVWNGMZjeH5A8NqoR_d73iEPMyDjNi4rc1Dy3WhD2ocjTgA">
+<div class="flex-grow">
+<p class="text-body-sm font-body-sm font-medium text-text-primary">Alex Chen</p>
+<p class="text-label-caps font-label-caps text-text-secondary">Pro Tier</p>
+</div>
+<span class="material-symbols-outlined text-text-secondary">settings</span>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-margin-mobile md:pt-margin-desktop px-margin-mobile md:px-margin-desktop md:ml-64 pb-margin-desktop min-h-screen relative overflow-hidden">
+<!-- Ambient Background Glow -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-apple-blue/10 blur-[120px] rounded-full pointer-events-none opacity-50"></div>
+<div class="max-w-[1000px] mx-auto relative z-10 flex flex-col gap-section-gap">
+<!-- Header & Filter Bar -->
+<header class="flex flex-col gap-stack-md">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-stack-sm">
+<div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg font-bold text-text-primary tracking-tight">Transactions</h2>
+<p class="text-body-lg font-body-lg text-text-secondary mt-1">Review your recent financial activity.</p>
+</div>
+<div class="flex gap-stack-sm w-full md:w-auto">
+<button class="flex-1 md:flex-none h-touch-target px-4 bg-surface-elevated border border-surface-overlay hover:border-apple-blue hover:text-apple-blue transition-colors rounded-lg flex items-center justify-center gap-2 text-body-sm font-body-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<!-- Search & Filters -->
+<div class="glass-panel rounded-xl p-stack-sm flex flex-col md:flex-row gap-stack-sm items-center shadow-lg">
+<div class="relative w-full md:flex-1 h-touch-target">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">search</span>
+<input class="w-full h-full bg-surface-base border border-surface-overlay text-text-primary placeholder:text-text-secondary rounded-lg pl-10 pr-4 focus:border-apple-blue focus:ring-1 focus:ring-apple-blue transition-all outline-none text-body-sm font-body-sm" placeholder="Search transactions, notes..." type="text">
+</div>
+<div class="flex flex-wrap md:flex-nowrap gap-stack-sm w-full md:w-auto">
+<button class="flex-1 md:flex-none h-touch-target px-4 bg-surface-base border border-surface-overlay hover:bg-surface-bright transition-colors rounded-lg flex items-center justify-between md:justify-center gap-2 text-body-sm font-body-sm text-text-secondary min-w-[120px]">
+<span class="truncate">Type: All</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex-1 md:flex-none h-touch-target px-4 bg-surface-base border border-surface-overlay hover:bg-surface-bright transition-colors rounded-lg flex items-center justify-between md:justify-center gap-2 text-body-sm font-body-sm text-text-secondary min-w-[140px]">
+<span class="truncate">Category: All</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex-1 md:flex-none h-touch-target px-4 bg-surface-base border border-surface-overlay hover:bg-surface-bright transition-colors rounded-lg flex items-center justify-between md:justify-center gap-2 text-body-sm font-body-sm text-text-secondary min-w-[130px]">
+<span class="truncate">Acct: Main</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex-1 md:flex-none h-touch-target w-touch-target bg-surface-base border border-surface-overlay hover:bg-surface-bright transition-colors rounded-lg flex items-center justify-center text-text-secondary relative">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-apple-blue rounded-full"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Transactions List -->
+<div class="flex flex-col gap-section-gap">
+<!-- Day Group: Today -->
+<section class="flex flex-col gap-stack-sm">
+<div class="flex items-center gap-stack-sm border-b border-surface-overlay/50 pb-2">
+<h3 class="text-body-lg font-body-lg font-semibold text-text-primary">Today</h3>
+<span class="text-label-caps font-label-caps text-text-secondary bg-surface-elevated px-2 py-0.5 rounded-full">Oct 24, 2023</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Transaction: Expense -->
+<div class="list-item-glass rounded-xl p-stack-sm flex items-center gap-stack-md cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-base border border-surface-overlay flex items-center justify-center group-hover:bg-surface-overlay/30 transition-colors shrink-0">
+<span class="material-symbols-outlined text-apple-orange">restaurant</span>
+</div>
+<div class="flex-grow min-w-0">
+<p class="text-body-md font-body-md font-medium text-text-primary truncate">Blue Bottle Coffee</p>
+<p class="text-body-sm font-body-sm text-text-secondary truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                                    Chase Sapphire · Food &amp; Drink
+                                </p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-label-numeric font-label-numeric text-apple-red">-$6.50</p>
+</div>
+</div>
+<!-- Transaction: Income -->
+<div class="list-item-glass rounded-xl p-stack-sm flex items-center gap-stack-md cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-base border border-surface-overlay flex items-center justify-center group-hover:bg-surface-overlay/30 transition-colors shrink-0">
+<span class="material-symbols-outlined text-apple-green">work</span>
+</div>
+<div class="flex-grow min-w-0">
+<p class="text-body-md font-body-md font-medium text-text-primary truncate">Acme Corp Salary</p>
+<p class="text-body-sm font-body-sm text-text-secondary truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">account_balance</span>
+                                    Main Checking · Income
+                                </p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-label-numeric font-label-numeric text-apple-green">+$4,250.00</p>
+</div>
+</div>
+<!-- Transaction: Expense (Different Currency) -->
+<div class="list-item-glass rounded-xl p-stack-sm flex items-center gap-stack-md cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-base border border-surface-overlay flex items-center justify-center group-hover:bg-surface-overlay/30 transition-colors shrink-0">
+<span class="material-symbols-outlined text-purple-400">flight_takeoff</span>
+</div>
+<div class="flex-grow min-w-0">
+<p class="text-body-md font-body-md font-medium text-text-primary truncate">British Airways</p>
+<p class="text-body-sm font-body-sm text-text-secondary truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                                    Monzo Card · Travel
+                                </p>
+<p class="text-label-caps font-label-caps text-text-secondary mt-0.5 opacity-70 italic truncate">Flight to London LHR</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-label-numeric font-label-numeric text-apple-red">-£345.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Day Group: Yesterday -->
+<section class="flex flex-col gap-stack-sm">
+<div class="flex items-center gap-stack-sm border-b border-surface-overlay/50 pb-2">
+<h3 class="text-body-lg font-body-lg font-semibold text-text-primary">Yesterday</h3>
+<span class="text-label-caps font-label-caps text-text-secondary bg-surface-elevated px-2 py-0.5 rounded-full">Oct 23, 2023</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Transaction: Balance Adjustment (Neutral) -->
+<div class="list-item-glass rounded-xl p-stack-sm flex items-center gap-stack-md cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-base border border-surface-overlay flex items-center justify-center group-hover:bg-surface-overlay/30 transition-colors shrink-0">
+<span class="material-symbols-outlined text-text-secondary">sync_alt</span>
+</div>
+<div class="flex-grow min-w-0">
+<p class="text-body-md font-body-md font-medium text-text-primary truncate">Transfer to Savings</p>
+<p class="text-body-sm font-body-sm text-text-secondary truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">account_balance</span>
+                                    Main Checking → High Yield Savings
+                                </p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-label-numeric font-label-numeric text-text-secondary">$500.00</p>
+</div>
+</div>
+<!-- Transaction: Expense -->
+<div class="list-item-glass rounded-xl p-stack-sm flex items-center gap-stack-md cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-base border border-surface-overlay flex items-center justify-center group-hover:bg-surface-overlay/30 transition-colors shrink-0">
+<span class="material-symbols-outlined text-blue-400">local_grocery_store</span>
+</div>
+<div class="flex-grow min-w-0">
+<p class="text-body-md font-body-md font-medium text-text-primary truncate">Whole Foods Market</p>
+<p class="text-body-sm font-body-sm text-text-secondary truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                                    Amex Gold · Groceries
+                                </p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-label-numeric font-label-numeric text-apple-red">-$112.45</p>
+</div>
+</div>
+<!-- Transaction: Expense -->
+<div class="list-item-glass rounded-xl p-stack-sm flex items-center gap-stack-md cursor-pointer group opacity-60 hover:opacity-100">
+<div class="w-12 h-12 rounded-full bg-surface-base border border-surface-overlay flex items-center justify-center group-hover:bg-surface-overlay/30 transition-colors shrink-0">
+<span class="material-symbols-outlined text-text-secondary">pending</span>
+</div>
+<div class="flex-grow min-w-0">
+<p class="text-body-md font-body-md font-medium text-text-primary truncate">Netflix Subscription</p>
+<p class="text-body-sm font-body-sm text-text-secondary truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                                    Chase Sapphire · Entertainment <span class="italic text-xs">(Pending)</span>
+</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-label-numeric font-label-numeric text-text-secondary">-$15.99</p>
+</div>
+</div>
+</div>
+</section>
+<div class="flex justify-center mt-stack-md">
+<button class="h-touch-target px-6 bg-surface-elevated border border-surface-overlay/50 hover:bg-surface-overlay transition-colors rounded-full text-body-sm font-body-sm font-medium text-text-primary flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                        Load More Transactions
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden glass-panel w-full fixed bottom-0 z-50 flex justify-between items-center h-16 px-margin-mobile border-t-0 pb-safe pb-4">
+<a class="flex flex-col items-center gap-1 text-text-secondary hover:text-text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-apple-blue font-semibold flex-1" href="#">
+<span class="material-symbols-outlined fill">receipt_long</span>
+<span class="text-[10px] font-medium border-b-2 border-apple-blue pb-1 rounded-sm">Transactions</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-secondary hover:text-text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[10px] font-medium">Accounts</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-secondary hover:text-text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">pie_chart</span>
+<span class="text-[10px] font-medium">Budgets</span>
+</a>
+</nav>
+<!-- Floating Action Button (Mobile Only) -->
+<button class="md:hidden fixed bottom-24 right-margin-mobile w-14 h-14 bg-apple-blue rounded-full shadow-[0_4px_20px_rgba(10,132,255,0.4)] flex items-center justify-center text-white z-40 border border-white/20 active:scale-95 transition-transform">
+<span class="material-symbols-outlined fill text-[28px]">add</span>
+</button>
+</body></html>
