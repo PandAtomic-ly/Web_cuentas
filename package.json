@@ -8,17 +8,18 @@
     "typecheck": "tsc --noEmit",
     "catalogos": "node scripts/generar-catalogos.mjs",
     "db:verificar": "node scripts/verificar-esquema.mjs",
-    "db:push": "supabase db push",
     "db:comprobar": "node scripts/comprobar-conexion.mjs",
     "db:reset": "echo \"BORRA EL PROYECTO ENLAZADO. Si de verdad quieres: npx supabase db reset --linked\" && exit 1",
     "monedas": "node scripts/generar-monedas-ts.mjs",
     "test:rls": "vitest run --config vitest.online.config.ts",
-    "auth:comprobar": "node scripts/comprobar-auth.mjs"
+    "auth:comprobar": "node scripts/comprobar-auth.mjs",
+    "db:aplicar": "node scripts/aplicar-migraciones.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.5",
     "@supabase/supabase-js": "^2.112.3",
-    "dotenv": "^17.4.2"
+    "dotenv": "^17.4.2",
+    "pg": "^8.23.0"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
