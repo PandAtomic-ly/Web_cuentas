@@ -92,7 +92,7 @@ compara las dos implementaciones y falla si divergen en un céntimo.
 | Auth | Supabase Auth, correo y contraseña |
 | Dominio | funciones RPC en Postgres |
 | Cola sin conexión | IndexedDB, **solo escrituras pendientes**, nunca datos financieros |
-| Tests | Vitest + Supabase local |
+| Tests | Vitest + PGlite, y un proyecto Supabase de desarrollo para RLS y auth |
 | Hosting | Vercel |
 
 ---
@@ -105,11 +105,30 @@ atrás, ni base local con la que correr los tests.
 
 - `supabase/migrations/NNN_nombre.sql`, numeradas y en orden.
 - Una migración aplicada **no se edita jamás**: se escribe la siguiente.
-- `supabase db reset` tiene que levantar la base entera de cero, con
-  catálogos sembrados, sin intervención manual. Si deja de hacerlo, eso es
-  el bug a arreglar antes que cualquier otra cosa.
+- Las migraciones tienen que levantar la base entera de cero, con catálogos
+  sembrados, sin intervención manual. Si dejan de hacerlo, eso es el bug a
+  arreglar antes que cualquier otra cosa.
 - Toda tabla nace con RLS activado en la misma migración que la crea.
   Nunca «lo activo después».
+- `002_catalogos.sql` **es generado** desde `handoff-v2/datos/*.json` por
+  `npm run catalogos`. No se edita a mano: se cambia el JSON.
+
+**No hay base local con Docker.** Se trabaja contra un proyecto de nube de
+desarrollo, y el bucle rápido lo da PGlite:
+
+| Comando | Qué hace | Cuándo |
+|---|---|---|
+| `npm run db:verificar` | aplica las migraciones sobre Postgres en WASM y corre 39 comprobaciones. Dos segundos, sin red | en cada cambio de esquema |
+| `npm run db:push` | aplica las migraciones nuevas al proyecto enlazado | cuando `db:verificar` está en verde |
+| `npm run db:comprobar` | verifica contra el proyecto real que el esquema está y que la RLS responde | después de cada push |
+
+`db:verificar` **no** prueba la RLS de verdad: `auth.uid()` es un
+simulacro. Eso son los tests de Prioridad 3, con dos usuarios reales.
+
+⚠️ **`supabase db reset --linked` borra el proyecto enlazado entero.** Hoy
+está vacío; en noviembre se lleva los datos de todos. Solo se enlaza
+`halo-dev`. **`halo-prod` no se enlaza nunca desde una máquina**: se
+despliega desde CI.
 
 ---
 

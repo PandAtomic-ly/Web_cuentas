@@ -7,9 +7,10 @@ código, solo midiendo.
 Esta lista es el mínimo. Están ordenados por lo que cuesta descubrir el
 fallo sin ellos: los primeros se rompen en silencio.
 
-**Ninguno necesita interfaz.** Todos corren contra una base local
-(`supabase db reset` + Vitest). Si para probar una regla de dinero hace
-falta renderizar algo, la regla está en el sitio equivocado.
+**Ninguno necesita interfaz.** Corren contra Postgres: `npm run db:verificar`
+(PGlite, sin red) lo que sea esquema y restricciones, y el proyecto Supabase
+de desarrollo lo que necesite auth o RLS de verdad. Si para probar una regla
+de dinero hace falta renderizar algo, la regla está en el sitio equivocado.
 
 > **Qué cambió respecto de v1.** Desaparecen seis tests que protegían el
 > resumen mensual incremental y el reinicio de presupuestos por llave: no

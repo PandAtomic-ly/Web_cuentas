@@ -1,6 +1,9 @@
 node_modules/
-.env
-.env.local
 .next/
 dist/
 *.log
+
+# Secretos. .env.example SÍ se versiona: es la plantilla sin valores.
+.env
+.env.*
+!.env.example

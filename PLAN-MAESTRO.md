@@ -173,7 +173,7 @@ de boletas · gamificación · anuncios.
 | Autenticación | Supabase Auth, correo y contraseña | |
 | Lógica de dominio | **funciones RPC en Postgres** | atomicidad de la cascada |
 | Cola sin conexión | IndexedDB, solo escrituras pendientes | nunca datos financieros |
-| Tests | Vitest + Supabase local | los contratos corren sin montar interfaz |
+| Tests | Vitest + PGlite (esquema) y proyecto Supabase de desarrollo (RLS y auth) | el bucle rápido corre sin red ni Docker; los contratos, sin montar interfaz |
 | Hosting | Vercel | |
 | Métricas | SQL sobre los propios datos + analítica de página | ver `metricas.sql` |
 
@@ -204,7 +204,7 @@ de dos horas sin perder nada.
 
 | Día | Trabajo | Terminado cuando |
 |---|---|---|
-| Mar 18 | Repo, Supabase CLI, migración 001: tablas, índices, RLS, siembra de catálogos | la base local levanta de cero con `supabase db reset` |
+| Mar 18 | Repo, Supabase CLI, migración 001: tablas, índices, RLS, siembra de catálogos | ✅ las migraciones levantan la base de cero (`db:verificar` en verde, `db:push` aplicado) |
 | Mié 19 | Auth con correo, perfil, flujo de alta. Formato de moneda en TS con tests | dos usuarios de prueba existen y no se ven entre sí |
 | Jue 20 | `_aplicar_movimiento(mov, signo)` y crear / editar / borrar | aplicar y revertir se cancelan exactamente |
 | Vie 21 | Ajuste de saldo, transferencias entre monedas, crédito invertido | los cuatro casos de la tabla de tarjeta dan bien |
