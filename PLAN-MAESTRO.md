@@ -210,7 +210,7 @@ de dos horas sin perder nada.
 | Día | Trabajo | Terminado cuando |
 |---|---|---|
 | Mar 18 | Repo, Supabase CLI, migración 001: tablas, índices, RLS, siembra de catálogos | ✅ las migraciones levantan la base de cero (`db:verificar` en verde, `db:push` aplicado) |
-| Mié 19 | Auth con correo, perfil, flujo de alta. ~~Formato de moneda en TS con tests~~ ✅ (adelantado el 18) | dos usuarios de prueba existen y no se ven entre sí |
+| Mié 19 | Auth con correo, perfil, flujo de alta. Formato de moneda en TS con tests | ✅ dos usuarios de prueba existen y no se ven entre sí (20 tests de RLS en verde). Adelantado al 18 |
 | Jue 20 | `_aplicar_movimiento(mov, signo)` y crear / editar / borrar | aplicar y revertir se cancelan exactamente |
 | Vie 21 | Ajuste de saldo, transferencias entre monedas, crédito invertido | los cuatro casos de la tabla de tarjeta dan bien |
 | Sáb 22 | Lecturas: resumen del mes, consumo de presupuestos, tendencia | ningún agregado mezcla dos monedas, y una compra en 12 cuotas no aparece en el gasto de su mes (D16) |
