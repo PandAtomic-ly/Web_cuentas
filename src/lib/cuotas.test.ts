@@ -10,6 +10,7 @@ import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { previsualizarPlan, temDesdeCuota, type ModoInteres } from './cuotas';
 
 let db: PGlite;
 const ANA = '11111111-1111-1111-1111-111111111111';
@@ -348,4 +349,142 @@ describe('pagar una cuota', () => {
     await expect(q('select public.borrar_movimiento($1)', [pago.id])).rejects.toThrow(/sistema/i);
     await expect(q('select public.borrar_movimiento($1)', [id])).rejects.toThrow(/sistema/i);
   });
+});
+
+// =============================================================================
+// La gemela de TypeScript
+//
+// Es la única regla de dinero duplicada del proyecto. Este bloque es el precio
+// que se paga por ella, y hay que pagarlo en cada commit.
+// =============================================================================
+
+describe('la vista previa de TypeScript coincide con la de SQL', () => {
+  const casos: Array<{
+    capital: number; n: number; modo: ModoInteres; valor: number | null; moneda: string; fecha: string;
+  }> = [
+    { capital: 3000, n: 12, modo: 'por_monto_cuota', valor: 287.5, moneda: 'PEN', fecha: '2026-08-19' },
+    { capital: 3000, n: 12, modo: 'sin_interes', valor: null, moneda: 'PEN', fecha: '2026-08-19' },
+    { capital: 1000, n: 3, modo: 'por_monto_cuota', valor: 350, moneda: 'PEN', fecha: '2026-01-31' },
+    { capital: 999.99, n: 7, modo: 'por_monto_cuota', valor: 160, moneda: 'PEN', fecha: '2026-02-15' },
+    { capital: 2499, n: 6, modo: 'por_tasa', valor: 0.45, moneda: 'PEN', fecha: '2026-12-01' },
+    { capital: 123456.78, n: 60, modo: 'por_tasa', valor: 0.9, moneda: 'PEN', fecha: '2026-03-03' },
+    { capital: 10, n: 2, modo: 'por_monto_cuota', valor: 6, moneda: 'PEN', fecha: '2026-08-24' },
+    { capital: 50000, n: 24, modo: 'por_tasa', valor: 0.25, moneda: 'USD', fecha: '2026-06-30' },
+    // Sin fracción: el yen y el peso chileno no tienen céntimos.
+    { capital: 120000, n: 12, modo: 'por_monto_cuota', valor: 11000, moneda: 'JPY', fecha: '2026-05-10' },
+    { capital: 900000, n: 9, modo: 'sin_interes', valor: null, moneda: 'CLP', fecha: '2026-07-07' },
+  ];
+
+  for (const c of casos) {
+    it(`${c.capital} ${c.moneda} en ${c.n} (${c.modo})`, async () => {
+      const sql = await q<Record<string, string>>(
+        `select numero, vencimiento::text vencimiento, importe::text importe,
+                capital::text capital, interes::text interes, saldo::text saldo
+           from public.previsualizar_plan_cuotas($1,$2,$3,$4,24::smallint,$5::date,$6)`,
+        [c.capital, c.n, c.modo, c.valor, c.fecha, c.moneda]);
+
+      const ts = previsualizarPlan({
+        capital: c.capital, cuotas: c.n, modo: c.modo, valor: c.valor,
+        diaPago: 24, fecha: c.fecha, moneda: c.moneda,
+      });
+
+      expect(ts.cuotas.length).toBe(sql.length);
+
+      // Cuota a cuota. Divergir en la unidad mínima de la moneda es fallo:
+      // comparar solo los totales dejaría pasar dos errores que se cancelan.
+      for (let i = 0; i < sql.length; i++) {
+        const s = sql[i]!;
+        const t = ts.cuotas[i]!;
+        const donde = `cuota ${i + 1}`;
+        expect(t.vencimiento, `${donde} · vencimiento`).toBe(s.vencimiento);
+        expect(n(t.importe), `${donde} · importe`).toBe(n(s.importe));
+        expect(n(t.capital), `${donde} · capital`).toBe(n(s.capital));
+        expect(n(t.interes), `${donde} · interés`).toBe(n(s.interes));
+        expect(n(t.saldo), `${donde} · saldo`).toBe(n(s.saldo));
+      }
+    });
+  }
+
+  it('la gemela también deja la suma de capitales exacta', () => {
+    for (const c of casos) {
+      const p = previsualizarPlan({
+        capital: c.capital, cuotas: c.n, modo: c.modo, valor: c.valor,
+        diaPago: 24, fecha: c.fecha, moneda: c.moneda,
+      });
+      const suma = p.cuotas.reduce((s, x) => s + n(x.capital), 0);
+      expect(suma, `${c.capital} ${c.moneda}`).toBeCloseTo(c.capital, 2);
+      expect(n(p.cuotas.at(-1)!.saldo)).toBe(0);
+    }
+  });
+
+  it('y rechaza los mismos datos imposibles que SQL', () => {
+    const base = { cuotas: 12, modo: 'por_monto_cuota' as const, diaPago: 24, fecha: '2026-08-19', moneda: 'PEN' };
+    expect(() => previsualizarPlan({ ...base, capital: 3000, valor: 100 })).toThrow(/no llega a cubrir/);
+    expect(() => previsualizarPlan({ ...base, capital: 3000, valor: 5000 })).toThrow(/imposible/);
+    expect(() => previsualizarPlan({ ...base, capital: 3000, cuotas: 1, valor: 500 })).toThrow(/de 2 a 60/);
+  });
+
+  it('la tasa que despeja coincide con la de SQL', async () => {
+    for (const [capital, cuota, cuotas] of [[3000, 287.5, 12], [1000, 350, 3], [50000, 2500, 24]] as const) {
+      const sql = await uno<{ t: string }>(
+        'select public.tem_desde_cuota($1,$2,$3) t', [capital, cuota, cuotas]);
+      expect(temDesdeCuota(capital, cuota, cuotas)).toBeCloseTo(n(sql.t), 12);
+    }
+  });
+});
+
+describe('las dos implementaciones coinciden también al azar', () => {
+  it('120 planes generados aleatoriamente, cuota a cuota', async () => {
+    // Los casos escritos a mano prueban lo que uno ya sospecha. Esto prueba lo
+    // que no se le ocurrió a nadie, que es donde vive una divergencia de
+    // redondeo: solo aparece cuando el importe cae justo en el límite.
+    let semilla = 20260819;
+    const aleatorio = () => {
+      // Generador propio y determinista: un fallo tiene que poder reproducirse.
+      semilla = (semilla * 1103515245 + 12345) % 2147483648;
+      return semilla / 2147483648;
+    };
+
+    const monedas = ['PEN', 'USD', 'JPY', 'CLP'];
+    let comparadas = 0;
+
+    for (let caso = 0; caso < 120; caso++) {
+      const moneda = monedas[Math.floor(aleatorio() * monedas.length)]!;
+      const sinFraccion = moneda === 'JPY' || moneda === 'CLP';
+      const capital = sinFraccion
+        ? Math.floor(aleatorio() * 900000) + 1000
+        : Math.round((aleatorio() * 9000 + 10) * 100) / 100;
+      const cuotas = Math.floor(aleatorio() * 35) + 2;
+      const tea = Math.round(aleatorio() * 120) / 100; // 0 % a 120 % anual
+      const dia = Math.floor(aleatorio() * 31) + 1;
+      const mes = Math.floor(aleatorio() * 12) + 1;
+      const dia2 = Math.floor(aleatorio() * 28) + 1;
+      const fecha = `2026-${String(mes).padStart(2, '0')}-${String(dia2).padStart(2, '0')}`;
+
+      const sql = await q<Record<string, string>>(
+        `select numero, vencimiento::text vencimiento, importe::text importe,
+                capital::text capital, interes::text interes, saldo::text saldo
+           from public.previsualizar_plan_cuotas($1,$2,'por_tasa',$3,$4::smallint,$5::date,$6)`,
+        [capital, cuotas, tea, dia, fecha, moneda]);
+
+      const ts = previsualizarPlan({
+        capital, cuotas, modo: 'por_tasa', valor: tea, diaPago: dia, fecha, moneda,
+      });
+
+      const contexto = `${capital} ${moneda} × ${cuotas} · TEA ${tea} · ${fecha} · día ${dia}`;
+      expect(ts.cuotas.length, contexto).toBe(sql.length);
+
+      for (let i = 0; i < sql.length; i++) {
+        const s = sql[i]!;
+        const t = ts.cuotas[i]!;
+        expect(t.vencimiento, `${contexto} · cuota ${i + 1} vencimiento`).toBe(s.vencimiento);
+        expect(n(t.importe), `${contexto} · cuota ${i + 1} importe`).toBe(n(s.importe));
+        expect(n(t.capital), `${contexto} · cuota ${i + 1} capital`).toBe(n(s.capital));
+        expect(n(t.interes), `${contexto} · cuota ${i + 1} interés`).toBe(n(s.interes));
+        comparadas++;
+      }
+    }
+
+    expect(comparadas).toBeGreaterThan(1500);
+  }, 120_000);
 });
