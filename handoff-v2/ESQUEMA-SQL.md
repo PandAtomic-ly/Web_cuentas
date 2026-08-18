@@ -5,8 +5,9 @@ para un almacén en el navegador. Aquí están las tablas, los índices, las
 políticas y las funciones de dominio de Postgres.
 
 **Cómo leerlo:** el SQL de este documento es la forma canónica, no
-pseudocódigo. Se copia a el primer fichero de `supabase/migrations/` y se ajusta el
-formato, no el contenido. Donde algo queda abierto está marcado con ⚠️.
+pseudocódigo. La versión aplicada vive en `supabase/migrations/`; si las dos
+divergen, manda la migración y este documento se corrige. Donde algo queda
+abierto está marcado con ⚠️.
 
 **Lo que desapareció respecto de v1, y por qué.** El Flutter no tenía
 motor de consultas, así que mantenía a mano un resumen mensual
@@ -21,9 +22,11 @@ columnas, y con ellos se van la mitad de los tests de Prioridad 1 de v1.
 ## 1. Convenciones
 
 ```sql
-create extension if not exists pgcrypto;   -- gen_random_uuid()
 create extension if not exists pg_trgm;    -- búsqueda por nota
 ```
+
+Una sola extensión. `gen_random_uuid()` es núcleo desde PG13, así que
+`pgcrypto` no hace falta para nada.
 
 **El dinero es `numeric`, nunca `float`.** Un dominio propio lo hace
 visible en cada columna y hace imposible declarar un `double precision`
