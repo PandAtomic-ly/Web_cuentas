@@ -103,14 +103,14 @@ compara las dos implementaciones y falla si divergen en un céntimo.
 nunca tecleado en el panel de Supabase. Sin eso no hay revisión, ni vuelta
 atrás, ni base local con la que correr los tests.
 
-- `supabase/migrations/NNN_nombre.sql`, numeradas y en orden.
+- `supabase/migrations/<marca-de-tiempo>_nombre.sql`, el formato que espera el CLI.
 - Una migración aplicada **no se edita jamás**: se escribe la siguiente.
 - Las migraciones tienen que levantar la base entera de cero, con catálogos
   sembrados, sin intervención manual. Si dejan de hacerlo, eso es el bug a
   arreglar antes que cualquier otra cosa.
 - Toda tabla nace con RLS activado en la misma migración que la crea.
   Nunca «lo activo después».
-- `002_catalogos.sql` **es generado** desde `handoff-v2/datos/*.json` por
+- el fichero de catálogos **es generado** desde `handoff-v2/datos/*.json` por
   `npm run catalogos`. No se edita a mano: se cambia el JSON.
 
 **No hay base local con Docker.** Se trabaja contra un proyecto de nube de

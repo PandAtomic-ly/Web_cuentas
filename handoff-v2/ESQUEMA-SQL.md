@@ -5,7 +5,7 @@ para un almacén en el navegador. Aquí están las tablas, los índices, las
 políticas y las funciones de dominio de Postgres.
 
 **Cómo leerlo:** el SQL de este documento es la forma canónica, no
-pseudocódigo. Se copia a `supabase/migrations/001_*.sql` y se ajusta el
+pseudocódigo. Se copia a el primer fichero de `supabase/migrations/` y se ajusta el
 formato, no el contenido. Donde algo queda abierto está marcado con ⚠️.
 
 **Lo que desapareció respecto de v1, y por qué.** El Flutter no tenía

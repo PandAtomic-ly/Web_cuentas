@@ -1,5 +1,5 @@
 -- =============================================================================
--- Halo · migración 002 · siembra de catálogos
+-- Halo · migración 20260818010100 · siembra de catálogos
 --
 -- GENERADO por scripts/generar-catalogos.mjs desde handoff-v2/datos/*.json
 -- No editar a mano: cambia el JSON y corre `npm run catalogos`.

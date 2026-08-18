@@ -1,11 +1,11 @@
-// Genera supabase/migrations/002_catalogos.sql desde handoff-v2/datos/*.json
+// Genera supabase/migrations/20260818010100_catalogos.sql desde handoff-v2/datos/*.json
 //
 // El JSON es la fuente de verdad; este SQL es derivado. Si hay que cambiar una
 // moneda o una categoría, se cambia el JSON y se vuelve a correr:
 //     npm run catalogos
 //
-// Una migración aplicada NO se edita. Si 002 ya corrió en algún entorno, esto
-// genera un fichero distinto al aplicado: revísalo y escribe una 00N nueva.
+// Una migración aplicada NO se edita. Si ya corrió en algún entorno, esto
+// genera un fichero distinto al aplicado: revísalo y escribe una migración nueva.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -91,7 +91,7 @@ if (!monedas.monedas.some((m) => m.codigo === 'PEN')) throw new Error('falta PEN
 
 // --- salida -----------------------------------------------------------------
 const sql = `-- =============================================================================
--- Halo · migración 002 · siembra de catálogos
+-- Halo · migración 20260818010100 · siembra de catálogos
 --
 -- GENERADO por scripts/generar-catalogos.mjs desde handoff-v2/datos/*.json
 -- No editar a mano: cambia el JSON y corre \`npm run catalogos\`.
@@ -121,8 +121,8 @@ ${filasCategorias.join(',\n')}
 on conflict (id) do nothing;
 `;
 
-const destino = join(raiz, 'supabase/migrations/002_catalogos.sql');
+const destino = join(raiz, 'supabase/migrations/20260818010100_catalogos.sql');
 mkdirSync(dirname(destino), { recursive: true });
 writeFileSync(destino, sql, 'utf8');
 
-console.log(`002_catalogos.sql · ${monedas.monedas.length} monedas · ${porId.size} categorías`);
+console.log(`catálogos · ${monedas.monedas.length} monedas · ${porId.size} categorías`);

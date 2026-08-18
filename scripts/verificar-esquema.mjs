@@ -64,8 +64,8 @@ await db.exec(`
 `);
 
 console.log('\nmigraciones');
-await comprobar('001_esquema.sql aplica de cero', () => db.exec(leer('supabase/migrations/001_esquema.sql')));
-await comprobar('002_catalogos.sql aplica de cero', () => db.exec(leer('supabase/migrations/002_catalogos.sql')));
+await comprobar('esquema aplica de cero', () => db.exec(leer('supabase/migrations/20260818010000_esquema.sql')));
+await comprobar('catálogos aplican de cero', () => db.exec(leer('supabase/migrations/20260818010100_catalogos.sql')));
 
 if (fallos.length) {
   console.error('\nLas migraciones no aplican. Lo demás no se prueba.\n');

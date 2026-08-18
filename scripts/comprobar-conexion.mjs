@@ -56,28 +56,44 @@ await comprobar('los decimales son ISO (el peso chileno no tiene fracción)', as
   if (data.decimales !== 0) throw new Error(`CLP tiene ${data.decimales} decimales`);
 });
 
-await comprobar('las categorías de sistema están sembradas', async () => {
-  const { data, error } = await db.from('categorias').select('id');
-  if (error) throw new Error(error.message);
-  if (data.length !== 16) throw new Error(`hay ${data.length} categorías, deberían ser 16`);
+// Las monedas se leen SIN sesión porque hacen falta en el alta, antes de que
+// exista un usuario. Las categorías no: solo se eligen al registrar un
+// movimiento, y eso ya requiere sesión. Que `anon` no las alcance es la
+// conducta correcta, así que se comprueba que rechace — no que devuelva.
+//
+// El contenido de `categorias` (16 filas, las banderas de sys_intereses) se
+// verifica en `npm run db:verificar`, que corre con permisos plenos sobre
+// PGlite. Aquí solo importa que la tabla exista y esté cerrada a `anon`.
+await comprobar('categorias existe y está cerrada a quien no tiene sesión', async () => {
+  const { error } = await db.from('categorias').select('id').limit(1);
+  if (!error) throw new Error('¡anon puede leer las categorías!');
+  if (error.code === 'PGRST205' || /Could not find the table/i.test(error.message)) {
+    throw new Error('la tabla no existe · ¿corriste `npm run db:push`?');
+  }
 });
 
-await comprobar('sys_intereses no es elegible pero sí cuenta para stats', async () => {
-  const { data, error } = await db
-    .from('categorias')
-    .select('elegible, cuenta_para_stats')
-    .eq('id', 'sys_intereses')
-    .single();
+await comprobar('monedas sí se lee sin sesión (hace falta en el alta)', async () => {
+  const { data, error } = await db.from('monedas').select('codigo').eq('fijada', true);
   if (error) throw new Error(error.message);
-  if (data.elegible || !data.cuenta_para_stats) throw new Error(JSON.stringify(data));
+  if (data.length !== 3) throw new Error(`${data.length} monedas fijadas, deberían ser 3`);
 });
 
 // Sin sesión, la RLS tiene que dejar las tablas de datos completamente vacías.
 // Que esto pase es la primera señal real de que las políticas están vivas.
+//
+// OJO: una tabla que NO EXISTE también devuelve cero filas. Si esto no
+// distinguiera los dos casos, el test estaría en verde antes de aplicar el
+// esquema — que es exactamente lo que pasó la primera vez que se corrió.
 for (const tabla of ['cuentas', 'movimientos', 'cuotas', 'presupuestos']) {
   await comprobar(`sin sesión, ${tabla} no devuelve ni una fila (RLS)`, async () => {
     const { data, error } = await db.from(tabla).select('id').limit(1);
-    if (error) return; // que rechace también es correcto
+    if (error) {
+      // PGRST205 = la tabla no está en el esquema. Eso es que falta el push.
+      if (error.code === 'PGRST205' || /Could not find the table/i.test(error.message)) {
+        throw new Error(`la tabla no existe · ¿corriste \`npm run db:push\`?`);
+      }
+      return; // que la RLS rechace de plano también es correcto
+    }
     if (data.length) throw new Error(`¡devolvió ${data.length} fila(s)! la RLS no está protegiendo`);
   });
 }
@@ -88,6 +104,9 @@ await comprobar('el cliente no puede escribir un saldo', async () => {
     .update({ saldo: 999999 })
     .eq('id', '00000000-0000-0000-0000-000000000000');
   if (!error) throw new Error('el update no fue rechazado');
+  if (error.code === 'PGRST205' || /Could not find the table/i.test(error.message)) {
+    throw new Error('la tabla no existe · ¿corriste `npm run db:push`?');
+  }
 });
 
 console.log(
