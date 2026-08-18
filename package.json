@@ -11,7 +11,9 @@
     "db:push": "supabase db push",
     "db:comprobar": "node scripts/comprobar-conexion.mjs",
     "db:reset": "echo \"BORRA EL PROYECTO ENLAZADO. Si de verdad quieres: npx supabase db reset --linked\" && exit 1",
-    "monedas": "node scripts/generar-monedas-ts.mjs"
+    "monedas": "node scripts/generar-monedas-ts.mjs",
+    "test:rls": "vitest run --config vitest.online.config.ts",
+    "auth:comprobar": "node scripts/comprobar-auth.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.5",

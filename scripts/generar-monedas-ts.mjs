@@ -46,3 +46,24 @@ ${filas.join('\n')}
 
 writeFileSync(join(raiz, 'src/lib/monedas.generado.ts'), ts, 'utf8');
 console.log(`monedas.generado.ts · ${cat.monedas.length} monedas`);
+
+// --- países --------------------------------------------------------------
+// El mapa país → moneda existe para UNA cosa: proponer la moneda inicial a
+// quien empieza. Nunca para convertir ni para decidir nada después del alta.
+const paises = JSON.parse(readFileSync(join(raiz, 'handoff-v2/datos/pais-moneda.json'), 'utf8'));
+
+const tsPaises = `// GENERADO por scripts/generar-monedas-ts.mjs desde handoff-v2/datos/pais-moneda.json
+// No editar a mano: cambia el JSON y corre \`npm run monedas\`.
+
+/**
+ * País (ISO 3166) → moneda sugerida al empezar.
+ *
+ * Se propone con el PAÍS, no con el idioma: \`es-MX\` y \`es-PE\` comparten idioma
+ * y no comparten moneda. Si el país no está, se devuelve null y se pregunta —
+ * nunca se inventa una moneda.
+ */
+export const PAIS_MONEDA: Record<string, string> = ${JSON.stringify(paises.mapa, null, 2)};
+`;
+
+writeFileSync(join(raiz, 'src/lib/paises.generado.ts'), tsPaises, 'utf8');
+console.log(`paises.generado.ts · ${Object.keys(paises.mapa).length} países`);
