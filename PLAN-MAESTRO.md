@@ -221,9 +221,9 @@ de dos horas sin perder nada.
 
 | Día | Trabajo | Terminado cuando |
 |---|---|---|
-| Mar 25 | Cálculo del plan: TEA→TEM, cuota francesa, bisección para el modo por cuota | la suma de capitales da el capital exacto |
-| Mié 26 | Generación de las N cuotas y sus vencimientos desde el día de pago | un día 31 en febrero no desborda |
-| Jue 27 | `pagar_cuota` con los dos apuntes: interés y pago | la deuda baja exactamente la amortización |
+| Mar 25 | Cálculo del plan: TEA→TEM, cuota francesa, bisección para el modo por cuota | ✅ la suma de capitales da el capital exacto. Adelantado al 19 |
+| Mié 26 | Generación de las N cuotas y sus vencimientos desde el día de pago | ✅ un día 31 en febrero no desborda. Adelantado al 19 |
+| Jue 27 | `pagar_cuota` con los dos apuntes: interés y pago | ✅ la deuda baja exactamente la amortización. Adelantado al 19 |
 | Vie 28 | Sistema de diseño: color, tipografía, escala, tokens | existen como tokens, no como clases sueltas |
 | Sáb 29 | Componentes base con todos sus estados | la muestra los enseña vacíos, largos y en cero |
 | Dom 30 | **Las dos monedas resueltas visualmente** y la pantalla de registrar | menos de 10 s desde abrir hasta guardar |
