@@ -313,13 +313,15 @@ Revisado el 18 de agosto, con los documentos delante.
 | `handoff-v2/datos/` — 4 catálogos | ✅ completo — reutilizados de v1 + `sys_intereses` |
 | `handoff-v1/` | 🧊 congelado como histórico, con aviso en su README |
 | `HALO-FUNCIONES.md` | ⏳ **pendiente** — inventario funcional para diseño |
-| `metricas.sql` | ⏳ **pendiente** — las nueve vistas del §8 |
+| migración `..._metricas.sql` | ✅ completo — 11 vistas, `npm run metricas` las verifica. Va como migración en vez de fichero suelto, para pasar por el mismo historial |
 
-**Los dos pendientes son el trabajo inmediato después del esquema.**
-`metricas.sql` no bloquea nada hasta que haya usuarios, pero la tabla
-`eventos` y la columna `perfiles.invitado_por` ya existen en la migración
-001 precisamente porque **esos números no se pueden calcular
-retroactivamente**.
+**Queda `HALO-FUNCIONES.md`**, el inventario funcional para diseño. Es lo
+único del §10 que sigue sin escribirse.
+
+Las métricas ya están: 11 vistas en el esquema `metricas`, que no se expone
+en la API. Ninguna lee un importe —lo comprueba `npm run metricas`— y la
+frecuencia va segmentada en tramos porque **los promedios mienten**: tres
+usuarios que anotan a diario tapan a treinta que abandonaron.
 
 `handoff-v1/` describe un producto que ya no vamos a construir: dice que
 funciona sin cuenta, que los datos viven en el navegador y que las cuotas
