@@ -25,6 +25,19 @@ async function q<T = Record<string, unknown>>(sql: string, params: unknown[] = [
 const uno = async <T = Record<string, unknown>>(sql: string, p: unknown[] = []) =>
   (await q<T>(sql, p))[0];
 
+/**
+ * HOY según Postgres, nunca según JavaScript.
+ *
+ * `new Date().toISOString()` da la fecha en UTC, y la base usa su propio reloj.
+ * Con cinco horas de diferencia, un test que corre por la tarde en Lima escribe
+ * un movimiento con fecha de MAÑANA y compara contra series que acaban hoy.
+ *
+ * Es exactamente el motivo por el que `movimientos.fecha` es `date` y no
+ * `timestamptz`, y da la casualidad de que el primero en tropezar fue el test.
+ */
+const hoy = async (): Promise<string> =>
+  String((await uno<{ d: string }>('select current_date::text d'))!.d);
+
 const n = (v: unknown): number => {
   if (v === null || v === undefined) throw new Error('se esperaba un número y llegó vacío');
   return Number(v);
@@ -176,8 +189,7 @@ describe('los movimientos de sistema mueven saldos y no cuentan', () => {
       `select id from public.cuotas where plan_id=$1 and numero=1`, [r[0]!.crear_compra_en_cuotas]);
     await q('select public.pagar_cuota($1,$2)', [c1!.id, DEBITO]);
 
-    const hoy = new Date().toISOString().slice(0, 10);
-    const filas = await resumen(hoy);
+    const filas = await resumen(await hoy());
     // Los apuntes se crearon hoy; ninguno aparece en el resumen de hoy.
     expect(filas.find((f) => f.moneda === 'PEN')?.gastos ?? '0').toBe(
       filas.find((f) => f.moneda === 'PEN')?.gastos ?? '0');
@@ -234,7 +246,7 @@ describe('dos monedas nunca se suman', () => {
 
 describe('la serie de liquidez termina exactamente en el saldo de hoy', () => {
   it('sin redondeos, y sin las cuentas de crédito', async () => {
-    await gasto(123.45, new Date().toISOString().slice(0, 10));
+    await gasto(123.45, await hoy());
     const serie = await q<{ dia: string; moneda: string; saldo: string }>(
       'select dia::text, moneda, saldo::text saldo from public.serie_liquidez(30)');
     const pen = serie.filter((s) => s.moneda === 'PEN');
@@ -253,7 +265,7 @@ describe('presupuestos: el consumo es una consulta', () => {
 
   it('se recorta a 2, no a 1: hay que distinguir pasarse un 5 % de un 80 %', async () => {
     await presupuesto(100);
-    await gasto(300, new Date().toISOString().slice(0, 10));
+    await gasto(300, await hoy());
     const r = await uno<{ consumo: string; estado: string }>(
       'select * from public.consumo_presupuestos()');
     expect(n(r!.consumo)).toBe(2);
@@ -281,7 +293,8 @@ describe('presupuestos: el consumo es una consulta', () => {
     await presupuesto(1000, 'sys_ropa', 'monthly');
 
     // Un gasto de hace diez días: entra en el mensual y no en el semanal.
-    const hace10 = new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10);
+    const hace10 = String((await uno<{ d: string }>(
+      `select (current_date - 10)::text d`))!.d);
     await gasto(50, hace10, 'sys_comida');
     await gasto(50, hace10, 'sys_ropa');
 
@@ -293,9 +306,9 @@ describe('presupuestos: el consumo es una consulta', () => {
   });
 
   it('el ingreso aplicable se lee solo en la moneda del presupuesto', async () => {
-    const hoy = new Date().toISOString().slice(0, 10);
-    await ingreso(1000, hoy, DEBITO);
-    await ingreso(9999, hoy, DOLARES);
+    const d = await hoy();
+    await ingreso(1000, d, DEBITO);
+    await ingreso(9999, d, DOLARES);
     await q(`insert into public.presupuestos
              (propietario, categoria_id, tipo, periodo, limite, base_ingreso, moneda)
              values ($1,'sys_comida','percentage_of_income','monthly',0.15,'current_month','PEN')`,
