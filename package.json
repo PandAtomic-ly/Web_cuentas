@@ -13,7 +13,8 @@
     "monedas": "node scripts/generar-monedas-ts.mjs",
     "test:rls": "vitest run --config vitest.online.config.ts",
     "auth:comprobar": "node scripts/comprobar-auth.mjs",
-    "db:aplicar": "node scripts/aplicar-migraciones.mjs"
+    "db:aplicar": "node scripts/aplicar-migraciones.mjs",
+    "contraste": "node scripts/verificar-contraste.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.5",

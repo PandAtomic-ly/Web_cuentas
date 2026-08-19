@@ -69,6 +69,7 @@ Todo lo cerrado hasta hoy, con su motivo. Si algo se revierte, se anota aquí.
 | D14 | **Métricas por SQL sobre los propios datos**, sin herramienta de analítica | un usuario que anota un gasto ya deja una fila con fecha y dueño |
 | D15 | **Escritorio es el mismo layout móvil centrado a 480 px** | dos layouts costarían dos semanas de septiembre. El uso va a ser móvil y los mockups de escritorio se reinterpretan, no se portan |
 | D16 | **Una compra en cuotas no es un gasto del mes en que se hizo: modelo devengo.** La compra mueve la deuda; cada mes cuenta el capital de la cuota que vence, con la categoría de la compra, más su interés | es la promesa del §1 escrita en el esquema. Comprar un portátil en doce cuotas no es gastar S/ 3 000 en octubre: es deber S/ 3 000 y gastar S/ 287.50 al mes durante un año. El modelo contrario revienta el presupuesto de octubre y deja once meses artificialmente limpios |
+| D18 | **Solo modo oscuro en la v1**; el claro pasa a Fase 2 | es lo único que estaba diseñado, y el claro multiplica por dos los estados que revisar en cada componente justo cuando no hay ni un componente. Los tokens son semánticos, así que añadirlo después es dar un segundo valor a cada uno, no renombrar nada |
 | D17 | El devengo va **por vencimiento, no por pago** | pagar tarde reescribiría un mes ya cerrado. Y como el cuadro de amortización existe desde el día de la compra, los meses futuros ya saben lo que tienen comprometido — que es lo que convierte las cuotas de una lista en una previsión |
 
 ---
@@ -155,9 +156,9 @@ periodos · estadísticas (resumen, categorías, tendencia de 6 meses, liquidez
 de 30 días, intereses pagados, comparación con el mes anterior) · búsqueda y
 filtros · export CSV · PWA instalable con atajos · cola de escritura
 optimista · notificaciones de cuotas y pago de tarjeta · invitación con
-código · modo claro y oscuro · español.
+código · **modo oscuro** · español.
 
-**Fase 2:** metas de ahorro · recordatorios · inglés y portugués ·
+**Fase 2:** modo claro · metas de ahorro · recordatorios · inglés y portugués ·
 movimientos recurrentes · proyección de fin de mes · foto de comprobante ·
 importar CSV · deudas entre personas · bloqueo con PIN · reporte anual ·
 adelantar y anular cuotas.
@@ -224,7 +225,7 @@ de dos horas sin perder nada.
 | Mar 25 | Cálculo del plan: TEA→TEM, cuota francesa, bisección para el modo por cuota | ✅ la suma de capitales da el capital exacto. Adelantado al 19 |
 | Mié 26 | Generación de las N cuotas y sus vencimientos desde el día de pago | ✅ un día 31 en febrero no desborda. Adelantado al 19 |
 | Jue 27 | `pagar_cuota` con los dos apuntes: interés y pago | ✅ la deuda baja exactamente la amortización. Adelantado al 19 |
-| Vie 28 | Sistema de diseño: color, tipografía, escala, tokens | existen como tokens, no como clases sueltas |
+| Vie 28 | Sistema de diseño: color, tipografía, escala, tokens | ✅ existen como tokens, no como clases sueltas, y `npm run contraste` los verifica. Adelantado al 19 |
 | Sáb 29 | Componentes base con todos sus estados | la muestra los enseña vacíos, largos y en cero |
 | Dom 30 | **Las dos monedas resueltas visualmente** y la pantalla de registrar | menos de 10 s desde abrir hasta guardar |
 | Lun 31 | Revisión y colchón | |

@@ -163,10 +163,10 @@ entre monedas) · fecha retroactiva, notas y etiquetas · duplicar movimiento ·
 categorías de sistema y propias · **tarjetas de crédito con cuotas e
 intereses** · presupuestos por importe y por porcentaje en tres periodos ·
 estadísticas · búsqueda y filtros · export CSV · PWA instalable · cola de
-escritura optimista · notificaciones · invitación con código · modo claro y
-oscuro · **español**.
+escritura optimista · notificaciones · invitación con código · **modo oscuro** ·
+**español**.
 
-**Fase 2 — no las construyas «de paso»:** metas de ahorro · recordatorios ·
+**Fase 2 — no las construyas «de paso»:** modo claro · metas de ahorro · recordatorios ·
 inglés y portugués · movimientos recurrentes · proyección de fin de mes ·
 foto de comprobante · importar CSV · deudas entre personas · bloqueo con
 PIN · reporte anual · adelantar y anular cuotas.
@@ -192,7 +192,9 @@ Si una tarea te pide algo de las dos últimas listas, para y pregunta.
   móviles. Se mide en CI desde el primer commit, no al final.
   En la práctica: nada de librerías de gráficos, iconos como SVG en línea,
   Inter subsetada y local, cero peticiones a CDN.
-- El dinero se pinta con `tabular-nums`, siempre.
+- El dinero se pinta con `tabular-nums`, siempre (clase `.dinero`).
+- **Los valores viven en `src/estilos/tokens.css`.** Ningún componente escribe
+  un `#hex` ni un `px`. Ver `DISENO.md`.
 - Los separadores y decimales salen de `datos/monedas.json`, **nunca** del
   locale del navegador. `Intl` no trae datos para varios locales
   latinoamericanos y cae en silencio al patrón de España, que agrupa al

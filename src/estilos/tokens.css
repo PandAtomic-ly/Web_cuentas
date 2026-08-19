@@ -1,0 +1,168 @@
+/* =============================================================================
+ * Halo · tokens
+ *
+ * El sistema de diseño vive AQUÍ, no en clases sueltas. Ningún componente
+ * escribe un `#hex` ni un `px`: si hace falta un valor que no está en esta
+ * lista, la discusión es si el token falta, no si el componente puede
+ * inventárselo.
+ *
+ * Nombres semánticos, no descriptivos: `--negativo`, no `--rojo`. Un token
+ * llamado por su color se queda mintiendo en cuanto el color cambia.
+ *
+ * SOLO MODO OSCURO en la v1 (D18). Los nombres ya son semánticos, así que
+ * añadir el claro en Fase 2 es dar un segundo valor a cada uno — no renombrar
+ * nada ni tocar un componente.
+ *
+ * Los valores salen de `stitch_.../obsidian_precision/DESIGN.md`, con tres
+ * correcciones de contraste que están anotadas donde tocan. `npm run contraste`
+ * las verifica en cada commit.
+ * ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Superficies -------------------------------------------------------
+   * En oscuro la profundidad se comunica con capas tonales, no con sombras:
+   * una sombra sobre carbón no se ve. Cada nivel es una capa más cerca. */
+  --superficie: #1c1c1e; /* el fondo, el plano más lejano */
+  --superficie-alta: #2c2c2e; /* tarjetas y contenedores */
+  --superficie-flotante: #3a3a3c; /* menús y hojas, lo más cercano */
+  --superficie-hundida: #141416; /* campos dentro de una tarjeta */
+
+  /* --- Texto ------------------------------------------------------------- */
+  --texto: #ffffff; /* 17.0:1 sobre el fondo */
+  --texto-suave: #aeaeb2; /* 7.7:1 · etiquetas y metadatos */
+  --texto-tenue: #8e8e93; /* 5.2:1 · lo que casi no se lee a propósito */
+  --sobre-acento: #ffffff; /* lo que va encima de un relleno de acento */
+
+  /* --- Acento -------------------------------------------------------------
+   * DOS azules, y esa es la corrección más importante de la paleta.
+   *
+   * `--acento` es RELLENO: lleva texto blanco encima. El #0A84FF de DESIGN.md
+   * daba 3.65:1 con blanco — por debajo de AA, y es el botón principal de la
+   * aplicación. Se oscurece hasta que el blanco pasa.
+   *
+   * `--acento-texto` es TEXTO azul sobre superficie oscura. El #0A84FF daba
+   * 3.82:1 sobre tarjeta, que es donde de verdad vive el texto. Se aclara.
+   *
+   * Un solo azul no puede hacer las dos cosas: lo que contrasta con blanco no
+   * contrasta con carbón. */
+  --acento: #0066d6; /* relleno · blanco encima da 5.4:1 */
+  --acento-texto: #4da2ff; /* texto · 6.4:1 sobre fondo, 5.3:1 sobre tarjeta */
+  --acento-tenue: #0066d61f; /* fondo de un chip seleccionado */
+
+  /* --- Semántica del dinero -----------------------------------------------
+   * `--negativo` NO se usa para pintar cada gasto de rojo. La lista sería un
+   * campo de minas y el rojo dejaría de significar nada. Se reserva para deuda,
+   * presupuesto pasado y error. Un gasto normal va en `--texto`, con el signo
+   * menos en `--texto-suave`. */
+  --positivo: #30d158; /* 8.4:1 · ingreso, meta cumplida */
+  --negativo: #ff6961; /* aclarado desde #FF453A, que daba 4.1:1 sobre tarjeta */
+  --aviso: #ff9f0a; /* 8.3:1 · presupuesto al límite, vencimiento cerca */
+
+  /* --- Bordes -------------------------------------------------------------
+   * En oscuro el borde sustituye a la sombra: define el canto de una tarjeta
+   * contra el fondo. */
+  --borde: #48484a; /* 1.9:1 · solo separa, no informa */
+  --borde-fuerte: #6e6e73; /* 3.4:1 · el canto de un control, sí informa */
+  --borde-acento: #4da2ff; /* foco */
+
+  /* --- Tipografía ---------------------------------------------------------
+   * Inter, subsetada y servida en local. Nada de Google Fonts: una petición a
+   * un CDN antes del primer pintado son 300 ms en datos móviles. */
+  --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Escala tipográfica. El paso es ~1.2, salvo el salto a la cifra grande. */
+  --texto-cifra: 34px; /* el saldo, lo único de este tamaño */
+  --texto-cifra-linea: 41px;
+  --texto-titulo: 24px;
+  --texto-titulo-linea: 30px;
+  --texto-seccion: 20px;
+  --texto-seccion-linea: 25px;
+  --texto-cuerpo: 17px; /* el mínimo cómodo en un móvil a pleno sol */
+  --texto-cuerpo-linea: 24px;
+  --texto-menor: 15px;
+  --texto-menor-linea: 21px;
+  --texto-etiqueta: 12px;
+  --texto-etiqueta-linea: 16px;
+  --etiqueta-espaciado: 0.06em;
+
+  /* En oscuro la tipografía se ve más gruesa, así que los titulares llevan el
+   * tracking apretado: sin eso pierden el aire y parecen infladas. */
+  --titulo-espaciado: -0.02em;
+
+  /* --- Espaciado ---------------------------------------------------------
+   * Escala de 4 px. Los nombres son de uso, no de tamaño: `--hueco-seccion`
+   * sobrevive a que el valor cambie; `--espacio-40` no. */
+  --hueco-xs: 4px;
+  --hueco-sm: 8px;
+  --hueco-md: 12px;
+  --hueco-lg: 20px;
+  --hueco-xl: 32px;
+  --hueco-seccion: 40px;
+
+  --margen-pantalla: 20px; /* el aire lateral en 360 px */
+  --ancho-maximo: 480px; /* en escritorio es el móvil centrado (D15) */
+
+  /* Ningún elemento pulsable baja de esto. Es la única medida del sistema que
+   * no se negocia por estética. */
+  --area-tactil: 44px;
+
+  /* --- Formas ------------------------------------------------------------- */
+  --radio-sm: 8px; /* chips, etiquetas */
+  --radio-md: 12px; /* campos */
+  --radio-lg: 16px; /* tarjetas */
+  --radio-xl: 24px; /* hojas y modales */
+  --radio-pastilla: 9999px; /* botones */
+
+  /* --- Movimiento ---------------------------------------------------------
+   * Corto y sin rebote. Una animación de 300 ms en una lista que se usa a
+   * diario se convierte en espera. */
+  --transicion: 150ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- Capas -------------------------------------------------------------- */
+  --z-cabecera: 10;
+  --z-barra: 20;
+  --z-hoja: 30;
+  --z-aviso: 40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transicion: 0ms;
+  }
+}
+
+/* =============================================================================
+ * Base
+ * ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: var(--texto-cuerpo);
+  line-height: var(--texto-cuerpo-linea);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* El dinero SIEMPRE con cifras de ancho fijo. Sin esto, una lista de importes
+ * baila en horizontal al desplazarse y los decimales no se alinean, que es
+ * justo lo que hace ilegible una columna de números. */
+.dinero {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* El foco se ve. Siempre. Una pantalla tiene que funcionar con teclado. */
+:focus-visible {
+  outline: 2px solid var(--borde-acento);
+  outline-offset: 2px;
+}
