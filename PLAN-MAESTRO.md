@@ -24,7 +24,8 @@ PROGRESO DEL PROYECTO
 `handoff-v2/ESQUEMA-SQL.md` (tablas y funciones) ·
 `handoff-v2/FLUJOS.md` · `handoff-v2/CONTRATOS.md` ·
 `handoff-v2/datos/` (catálogos) ·
-`HALO-FUNCIONES.md` y `metricas.sql` (pendientes, ver §10) ·
+`handoff-v2/DISENO.md` (tokens y sus porqués) ·
+`HALO-FUNCIONES.md` (pendiente, ver §10) ·
 `handoff-v1/` (congelado: histórico, no especificación)
 
 ---
@@ -182,7 +183,7 @@ de boletas · gamificación · anuncios.
 | Cola sin conexión | IndexedDB, solo escrituras pendientes | nunca datos financieros |
 | Tests | Vitest + PGlite (esquema) y proyecto Supabase de desarrollo (RLS y auth) | el bucle rápido corre sin red ni Docker; los contratos, sin montar interfaz |
 | Hosting | Vercel | |
-| Métricas | SQL sobre los propios datos + analítica de página | ver `metricas.sql` |
+| Métricas | SQL sobre los propios datos | 11 vistas en el esquema `metricas`, migración 006 |
 
 **Reparto de responsabilidad, que es lo que de verdad importa:**
 
@@ -265,8 +266,7 @@ lee cualquier agente que entre al proyecto.
 
 ## 8. Medición
 
-Nueve vistas SQL listas en `metricas.sql`, en un esquema `metricas` que **no
-se expone en la API**: resumen diario, altas y activación por semana,
+Once vistas SQL en un esquema `metricas` que **no se expone en la API**: resumen diario, altas y activación por semana,
 actividad diaria, retención por cohorte, segmentos de frecuencia, intervalo
 real entre registros, usuarios en riesgo, adopción por función y factor K.
 
