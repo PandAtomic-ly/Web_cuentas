@@ -361,9 +361,53 @@ Sobrevive intacto al cambio de arquitectura, porque es dominio y no sustrato:
    **Cambiar de framework es barato ahora y caro en septiembre**: los 142 tests
    son SQL y TypeScript puro, sobreviven intactos a cualquiera de las tres.
 
-2. **¿Halo se queda como nombre?** Hay que comprar el dominio antes de
-   octubre. «Halo Finance» ya lo usan varias fintech.
-3. **¿Cuántas personas en el grupo semilla, y cómo son?** Cambia qué se
-   prioriza: diez universitarios con efectivo y Yape no necesitan lo mismo que
-   diez profesionales con dos tarjetas. Y determina si las cuotas —la función
-   más cara de la v1— le sirven a alguien el día del lanzamiento.
+2. **El nombre: «Halo» se queda de momento, y probablemente cambie.** El
+   dominio no está disponible, así que hay que elegir sustituto antes de
+   octubre. Candidatos y su porqué en §12-bis.
+
+   Todo el código lo aguanta: el nombre solo aparece en `metadata.title`, en la
+   portada y en `manifest.json`. No hay ni un identificador que lo lleve.
+3. **El grupo semilla no está definido, y se decide que NO se adivine.** En vez
+   de suponer quién va a usarlo, **el sistema lo registra**: la tabla `eventos`
+   y los propios datos dicen qué tipo de cuenta crea cada quien, si registra una
+   tarjeta de crédito y si llega a usar una compra en cuotas.
+
+   Es lo que responde la pregunta que importa —si las cuotas, la función más
+   cara de la v1, le sirven a alguien— con medición en vez de con intuición.
+
+   **Sin preguntarlo en el alta.** Esa pantalla es el riesgo alto del §9 y cada
+   campo que se le añade cuesta usuarios. Lo que haga falta saber se deriva del
+   comportamiento, o se pregunta después del primer movimiento.
+
+---
+
+## 12-bis. Candidatos a nombre
+
+Ordenados por lo bien que dicen lo que hace el producto, no por sonoridad.
+**Hay que comprobar disponibilidad y marca registrada antes de elegir.**
+
+| Nombre | Qué significa | A favor | Riesgo |
+|---|---|---|---|
+| **Cuadre** | «hacer el cuadre» es lo que hace un comerciante al cerrar el día | Es el vocabulario real de la gente en la región, no jerga contable importada. Y es literalmente lo que hace la app | Suena a trabajo, no a herramienta |
+| **Tanteo** | «llevar el tanteo» es ir contando sin ceremonia | Ligero. No dice «finanzas», dice «voy anotando», que es el uso real | Poco financiero; puede leerse como app de deportes |
+| **Apunte** | un asiento contable **y** una nota al margen | Doble sentido exacto. Quieto, sin grandilocuencia | Genérico en buscadores |
+| **Cabal** | «cuentas cabales» = exactas, completas | Es la promesa del producto en una palabra | ⚠️ **Tarjeta Cabal** es una marca de tarjetas en Argentina y Uruguay. En un producto de finanzas de la región, esto probablemente lo descarta |
+| **Tino** | «con tino» = con medida, con buen juicio | Corto, cálido, fácil de decir | Vago sin contexto |
+| **Nítido** | claro, sin ambigüedad | Dice la promesa | El acento obliga a `nitido.com` y se pierde la palabra |
+| **Raso** | llano, sin adornos | Bonito y disponible con más probabilidad | No dice nada de dinero |
+
+**Recomendación: `Cuadre`.** Es el único que un usuario de la región ya usa para
+describir lo que la app hace, y hace la promesa del §1 sin explicarla.
+`Tanteo` es la alternativa si se prefiere algo menos serio.
+
+**Qué comprobar antes de comprar**, en este orden:
+
+1. Dominio `.com` y `.app`.
+2. Marca registrada en Indecopi (Perú) clase 9 y 36, que es donde caen las
+   aplicaciones financieras. El caso `Cabal` enseña que este paso no es opcional.
+3. Que el usuario `@` esté libre en Instagram y WhatsApp Business.
+4. Que no signifique nada desafortunado en otro país de la región.
+
+**El coste de cambiarlo es casi cero mientras no haya usuarios**: el nombre solo
+vive en `metadata.title`, la portada y `manifest.json`. Ni un identificador del
+código lo lleva.
