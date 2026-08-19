@@ -349,9 +349,21 @@ Sobrevive intacto al cambio de arquitectura, porque es dominio y no sustrato:
 
 ## 12. Lo que queda abierto
 
-1. **¿Halo se queda como nombre?** Hay que comprar el dominio antes de
+1. **El presupuesto de peso contra el framework.** §3.1 fija la primera carga
+   en menos de 200 KB comprimidos y §5 elige Next.js. **Son incompatibles:** una
+   página vacía con Next 16 y React 19 pesa 183 KB —152 solo de framework— y el
+   cliente de Supabase no cabe en lo que queda. Se mide con `npm run peso`.
+
+   Tres salidas, y las tres siguen abiertas: subir el presupuesto y medir tiempo
+   de apertura en vez de KB (0 días) · Next server-first, sin cliente de
+   Supabase en el navegador (~1 día) · cambiar de framework (~2 días).
+
+   **Cambiar de framework es barato ahora y caro en septiembre**: los 142 tests
+   son SQL y TypeScript puro, sobreviven intactos a cualquiera de las tres.
+
+2. **¿Halo se queda como nombre?** Hay que comprar el dominio antes de
    octubre. «Halo Finance» ya lo usan varias fintech.
-2. **¿Cuántas personas en el grupo semilla, y cómo son?** Cambia qué se
+3. **¿Cuántas personas en el grupo semilla, y cómo son?** Cambia qué se
    prioriza: diez universitarios con efectivo y Yape no necesitan lo mismo que
    diez profesionales con dos tarjetas. Y determina si las cuotas —la función
    más cara de la v1— le sirven a alguien el día del lanzamiento.
