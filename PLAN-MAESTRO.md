@@ -1,4 +1,4 @@
-# Halo — Plan maestro
+# Tino — Plan maestro
 
 > **Versión 0.2** · 2026-08-17 · reemplaza por completo a la v0.1
 > **Etapa:** 1 cerrada · 3 arrancada el 18-08 con el esquema aplicado
@@ -29,9 +29,9 @@ PROGRESO DEL PROYECTO
 
 ---
 
-## 1. Qué es Halo, en tres frases
+## 1. Qué es Tino, en tres frases
 
-Halo es un cuaderno de dinero con cuenta propia: registra ingresos, gastos y
+Tino es un cuaderno de dinero con cuenta propia: registra ingresos, gastos y
 transferencias entre las cuentas del usuario —efectivo, débito, crédito,
 ahorro, billetera— en varias monedas a la vez, y de ahí deriva presupuestos,
 estadísticas y el control de compras en cuotas con tarjeta.
@@ -62,7 +62,7 @@ Todo lo cerrado hasta hoy, con su motivo. Si algo se revierte, se anota aquí.
 | D7 | **El día de pago se pide una sola vez**, al registrar la tarjeta | de ahí salen todos los vencimientos del producto |
 | D8 | **No se pide el día de cierre.** La primera cuota vence en el próximo día de pago | pedir un campo más al registrar una tarjeta cuesta más usuarios de los que gana en precisión. La columna queda declarada por si se afina después |
 | D9 | Los intereses se registran con categoría propia `sys_intereses` | permite decir cuánto se pagó al año solo en intereses de tarjeta |
-| D10 | **Metas, recordatorios, inglés y portugués pasan a Fase 2** | no caben en el calendario real y ninguno es la razón por la que alguien abriría Halo |
+| D10 | **Metas, recordatorios, inglés y portugués pasan a Fase 2** | no caben en el calendario real y ninguno es la razón por la que alguien abriría Tino |
 | D11 | **Búsqueda de movimientos y cola de escritura optimista entran en la v1** | sin la primera, la lista es inservible a los dos meses; sin la segunda, registrar un gasto con mala señal falla |
 | D12 | El resumen mensual incremental, el reinicio de presupuestos por llave y las reglas de integridad local **se eliminan** | existían porque el Flutter local no tenía motor de consultas. Con Postgres son consultas |
 | D13 | ~~Los catálogos de `datos/` se generan de cero~~ · **Corregida el 18-08:** los originales aparecieron y se reutilizan tal cual | 26 monedas con decimales ISO y separadores por país, categorías con ids fijos y enums con su serialización. Regenerarlos era trabajo tirado. Solo se añadió `sys_intereses` y el enum `modo_interes` |
@@ -117,7 +117,7 @@ altas se consiguen mandando un enlace al grupo del salón y no significan nada.
 Un número que ahora es crítico y antes no existía: **cuántos abren el enlace y
 no llegan a registrarse.** Con cuenta obligatoria ese muro existe, y el SQL no
 lo ve — hace falta analítica de página. Si cien abren y se registran diez, el
-problema no es Halo, es la pantalla de registro.
+problema no es Tino, es la pantalla de registro.
 
 ### 3.3 Futuro — la puerta hacia las tiendas
 
@@ -137,7 +137,7 @@ justifica sola. Si no, la tienda solo agrega costo anual, revisiones y una
 segunda base de código.
 
 > **Corrección a la premisa original.** Salimos de las tiendas por velocidad y
-> medición, no porque los filtros nos rechacen: Halo no toca dinero real ni
+> medición, no porque los filtros nos rechacen: Tino no toca dinero real ni
 > cuentas bancarias, así que no cae en el escrutinio duro. El costo verdadero
 > de publicar es la cuenta de desarrollador, la revisión y mantener dos
 > plataformas.
@@ -361,7 +361,7 @@ Sobrevive intacto al cambio de arquitectura, porque es dominio y no sustrato:
    **Cambiar de framework es barato ahora y caro en septiembre**: los 142 tests
    son SQL y TypeScript puro, sobreviven intactos a cualquiera de las tres.
 
-2. **El nombre: «Halo» se queda de momento, y probablemente cambie.** El
+2. **El nombre: «Tino» se queda de momento, y probablemente cambie.** El
    dominio no está disponible, así que hay que elegir sustituto antes de
    octubre. Candidatos y su porqué en §12-bis.
 

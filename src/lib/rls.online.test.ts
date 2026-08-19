@@ -24,8 +24,8 @@ const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 // en cada ejecución. Si ya existen, se entra en lugar de registrarse.
 // El dominio no es `example.com`: Supabase lo rechaza como correo inválido.
 const CUENTAS = [
-  { correo: 'ana@halo-pruebas.dev', pass: 'contrasena-de-prueba-1' },
-  { correo: 'beto@halo-pruebas.dev', pass: 'contrasena-de-prueba-2' },
+  { correo: 'ana@tino-pruebas.dev', pass: 'contrasena-de-prueba-1' },
+  { correo: 'beto@tino-pruebas.dev', pass: 'contrasena-de-prueba-2' },
 ] as const;
 
 interface Usuario {

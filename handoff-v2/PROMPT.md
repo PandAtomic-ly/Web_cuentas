@@ -11,7 +11,7 @@ Copia lo de debajo de la línea. Adjunta la carpeta `handoff-v2/` entera.
 
 ## Contexto
 
-Estoy construyendo **Halo**, un producto de finanzas personales para
+Estoy construyendo **Tino**, un producto de finanzas personales para
 América Latina. Es una **web**. Solo web: si la acogida lo justifica, más
 adelante se evaluará una app, y hasta entonces no quiero ni una decisión
 tomada «por si acaso» para una app que quizá no exista.
@@ -20,7 +20,7 @@ Existió una versión anterior en Flutter. La retiré entera. Lo único que
 sobrevive es la mecánica del dominio, que está destilada en los documentos
 que te adjunto.
 
-## Qué es Halo
+## Qué es Tino
 
 Un cuaderno de dinero con cuenta propia: registra ingresos, gastos y
 transferencias entre las cuentas del usuario —efectivo, débito, crédito,

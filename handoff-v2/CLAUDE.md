@@ -6,7 +6,7 @@ escribir código.
 
 ---
 
-## 1. Qué es Halo
+## 1. Qué es Tino
 
 Un cuaderno de dinero con cuenta propia: registra ingresos, gastos y
 transferencias entre las cuentas del usuario —efectivo, débito, crédito,
@@ -127,7 +127,7 @@ simulacro. Eso son los tests de Prioridad 3, con dos usuarios reales.
 
 ⚠️ **`supabase db reset --linked` borra el proyecto enlazado entero.** Hoy
 está vacío; en noviembre se lleva los datos de todos. Solo se enlaza
-`halo-dev`. **`halo-prod` no se enlaza nunca desde una máquina**: se
+`tino-dev`. **`tino-prod` no se enlaza nunca desde una máquina**: se
 despliega desde CI.
 
 ---

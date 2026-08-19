@@ -1,6 +1,6 @@
 # handoff-v2
 
-**La especificación viva de Halo.** Lo que un agente o una persona nueva
+**La especificación viva de Tino.** Lo que un agente o una persona nueva
 tiene que leer para construir el producto.
 
 Reemplaza a `handoff-v1/`, que es el destilado del Flutter retirado y está
@@ -75,7 +75,7 @@ cuota pasa a `overdue`. Los dos en `ESQUEMA-SQL.md` §9.
 
 ## Lo que NO es especificación
 
-- **`handoff-v1/`** — histórico congelado. Dice que Halo funciona sin
+- **`handoff-v1/`** — histórico congelado. Dice que Tino funciona sin
   cuenta, que los datos viven en el navegador y que las cuotas no llevan
   intereses. Su valor está en `MECANICAS.md` §11 (los errores ya
   cometidos) y en `DEUDA-CONOCIDA.md` (lo que no funcionaba como se

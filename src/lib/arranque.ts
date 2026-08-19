@@ -1,5 +1,5 @@
 /**
- * A dónde va alguien al abrir Halo.
+ * A dónde va alguien al abrir Tino.
  *
  * Es una **función pura**: recibe el estado y devuelve un destino. Sin acceso a
  * nada global, para poder probarla entera sin montar interfaz.

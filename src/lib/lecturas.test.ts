@@ -363,7 +363,7 @@ describe('la consecuencia declarada de D8', () => {
     // Día de pago 24; compra el 20. La primera cuota vence el 24 de ESE mes.
     //
     // En un banco real la compra caería después del cierre y saltaría un ciclo.
-    // Halo no pide el día de cierre (D8) y por eso se equivoca aquí — siempre
+    // Tino no pide el día de cierre (D8) y por eso se equivoca aquí — siempre
     // en la misma dirección, y hay que decirlo en pantalla en vez de fingir
     // precisión. Ver MECANICAS.md §3.3.
     await comprarEnCuotas(1200, 12, '2026-10-20');

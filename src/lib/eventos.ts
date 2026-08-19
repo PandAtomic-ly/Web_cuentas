@@ -30,13 +30,13 @@ export type NombreEvento =
 /** Valores simples y anónimos. Nada de importes ni texto libre de la persona. */
 export type Props = Record<string, string | number | boolean | null>;
 
-const CLAVE_SESION = 'halo.sesion_anon';
+const CLAVE_SESION = 'tino.sesion_anon';
 
 /**
  * Un identificador de navegador que vive antes de que exista un usuario.
  *
  * Sin él no se puede responder «de cien que abrieron el enlace, cuántos se
- * registraron», que es la pregunta que decide si el problema es Halo o es la
+ * registraron», que es la pregunta que decide si el problema es Tino o es la
  * pantalla de registro.
  */
 export function sesionAnon(): string | null {

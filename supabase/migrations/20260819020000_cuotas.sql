@@ -1,5 +1,5 @@
 -- =============================================================================
--- Halo · migración 004 · cuotas con intereses
+-- Tino · migración 004 · cuotas con intereses
 --
 -- Referencia: handoff-v2/MECANICAS.md §5 · handoff-v2/ESQUEMA-SQL.md §7.4–7.7
 --

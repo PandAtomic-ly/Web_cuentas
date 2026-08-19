@@ -1,5 +1,5 @@
 -- =============================================================================
--- Halo · migración 003 · el motor
+-- Tino · migración 003 · el motor
 --
 -- La cascada de un movimiento y las tres operaciones de escritura, más el
 -- ajuste de saldo. Cuotas e intereses van en la 004.

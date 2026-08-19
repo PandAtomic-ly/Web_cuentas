@@ -7,7 +7,7 @@ entera.
 
 ## Contexto
 
-Estoy rehaciendo **Halo**, un producto de finanzas personales, desde
+Estoy rehaciendo **Tino**, un producto de finanzas personales, desde
 cero. Existe una versión anterior en Flutter para Android y web. **La
 retiro entera.** Lo único que sobrevive es la mecánica del dominio: las
 reglas de cómo se registra el dinero y cómo se calcula todo lo que se

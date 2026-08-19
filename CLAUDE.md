@@ -1,4 +1,4 @@
-# Halo
+# Tino
 
 **Las reglas del repositorio están en [`handoff-v2/CLAUDE.md`](handoff-v2/CLAUDE.md).**
 Léelas antes de tocar nada. Ahí está qué es el producto, los nueve no

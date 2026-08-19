@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '../estilos/global.css';
 
 export const metadata: Metadata = {
-  title: 'Halo',
+  title: 'Tino',
   description: 'Un cuaderno de dinero que no miente.',
 };
 

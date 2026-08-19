@@ -1,5 +1,5 @@
 -- =============================================================================
--- Halo · migración 001 · esquema base
+-- Tino · migración 001 · esquema base
 --
 -- Tablas, índices, privilegios y RLS. Sin funciones de dominio: esas van en
 -- 003 (jueves 20). Los catálogos se siembran en 002.

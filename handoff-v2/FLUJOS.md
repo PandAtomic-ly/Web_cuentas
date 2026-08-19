@@ -56,7 +56,7 @@ registro_completado → ya con propietario
 ```
 
 Con `sesion_anon` se puede responder «de cien que abrieron el enlace,
-cuántos se registraron». Si son diez, el problema no es Halo, es esta
+cuántos se registraron». Si son diez, el problema no es Tino, es esta
 pantalla.
 
 **Código de invitación**, opcional en el registro. Si viene y es válido,
@@ -171,7 +171,7 @@ La lista de un mes muestra, intercalados por fecha:
   noviembre», y no cuenta en el total de octubre.
 
 Ese último renglón es el producto entero en una línea. Si la cifra grande
-dice S/ 1 200 y la lista suma S/ 900, Halo miente por omisión — que es
+dice S/ 1 200 y la lista suma S/ 900, Tino miente por omisión — que es
 justo lo que promete no hacer.
 
 Los apuntes que genera `pagar_cuota` **no se listan como movimientos

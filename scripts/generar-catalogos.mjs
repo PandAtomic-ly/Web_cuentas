@@ -91,7 +91,7 @@ if (!monedas.monedas.some((m) => m.codigo === 'PEN')) throw new Error('falta PEN
 
 // --- salida -----------------------------------------------------------------
 const sql = `-- =============================================================================
--- Halo · migración 20260818010100 · siembra de catálogos
+-- Tino · migración 20260818010100 · siembra de catálogos
 --
 -- GENERADO por scripts/generar-catalogos.mjs desde handoff-v2/datos/*.json
 -- No editar a mano: cambia el JSON y corre \`npm run catalogos\`.

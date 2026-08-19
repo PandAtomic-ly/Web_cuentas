@@ -1,4 +1,4 @@
-# Las mecánicas de Halo — v2
+# Las mecánicas de Tino — v2
 
 Este documento es **la parte cara**. Todo lo demás —pantallas, paleta,
 componentes, framework— se rehace en un fin de semana. Esto no, porque
@@ -163,7 +163,7 @@ declarada por si se afina después; hoy ninguna función la lee.
 
 La consecuencia honesta de no pedirlo: **la primera cuota vence en el
 próximo día de pago posterior a la compra.** En un banco real, una compra
-hecha después del cierre salta un ciclo. Halo se equivoca por un mes en
+hecha después del cierre salta un ciclo. Tino se equivoca por un mes en
 ese caso, y se equivoca siempre en la misma dirección. Es el precio de D8,
 y hay que decirlo en pantalla en vez de fingir precisión.
 
@@ -254,7 +254,7 @@ protegían un mecanismo que la base de datos hace innecesario.
 
 ## 5. Cuotas con intereses
 
-La función más cara de la v1, y la razón por la que Halo no es una app de
+La función más cara de la v1, y la razón por la que Tino no es una app de
 gastos más. **Sin intereses el producto miente justo donde prometió no
 mentir** (D5).
 

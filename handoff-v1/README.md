@@ -1,7 +1,7 @@
 # handoff-v1 — CONGELADO, NO ES LA ESPECIFICACIÓN
 
 > ⛔ **Esta carpeta describe un producto que ya no se va a construir.**
-> Dice que Halo funciona sin cuenta, que los datos viven en el navegador y
+> Dice que Tino funciona sin cuenta, que los datos viven en el navegador y
 > que las cuotas no llevan intereses. Las tres cosas están derogadas
 > (`PLAN-MAESTRO.md` D2, D5, D10). Un agente que lea esta carpeta como
 > especificación construye el producto equivocado.
@@ -20,7 +20,7 @@
 
 ---
 
-Todo lo que se recicla de Halo para construir el producto **web** desde
+Todo lo que se recicla de Tino para construir el producto **web** desde
 cero. Autocontenido: esta carpeta se puede copiar a un repositorio nuevo
 tal cual, sin arrastrar nada del proyecto Flutter.
 

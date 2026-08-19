@@ -1,4 +1,4 @@
-# Las mecánicas de Halo
+# Las mecánicas de Tino
 
 Este documento es **la parte cara**. Todo lo demás —pantallas, paleta,
 componentes, framework— se rehace en un fin de semana. Esto no, porque

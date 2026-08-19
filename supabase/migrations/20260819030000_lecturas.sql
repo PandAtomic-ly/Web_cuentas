@@ -1,5 +1,5 @@
 -- =============================================================================
--- Halo · migración 005 · lecturas
+-- Tino · migración 005 · lecturas
 --
 -- Referencia: handoff-v2/ESQUEMA-SQL.md §8 · handoff-v2/MECANICAS.md §6
 --
