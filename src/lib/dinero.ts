@@ -228,3 +228,21 @@ export function pasoDeTeclado(codigo: string): string {
   const d = decimalesDe(codigo);
   return d === 0 ? '1' : `0.${'0'.repeat(d - 1)}1`;
 }
+
+/**
+ * Si el símbolo de esta moneda lo comparten otras del catálogo.
+ *
+ * Cinco monedas usan `$` (MXN, ARS, COP, CLP, USD), dos usan `C$` y dos `¥`.
+ * Donde convivan varias cifras hay que enseñar el CÓDIGO, no solo el símbolo:
+ * `$ 1,240.50` junto a `$ 890.000` no dice cuál es cuál, y este producto existe
+ * para no mentir con los números.
+ *
+ * No lo arregla `formatear`: es una decisión de la pantalla, que es la que sabe
+ * si hay más de una moneda a la vista.
+ */
+export function simboloAmbiguo(codigo: string): boolean {
+  const s = monedaDe(codigo).simbolo;
+  let vistas = 0;
+  for (const m of Object.values(MONEDAS)) if (m.simbolo === s) vistas++;
+  return vistas > 1;
+}

@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Los tokens son la fuente de verdad; esto solo los expone a Tailwind para
+ * poder escribir `bg-superficie` o `text-suave` en vez de `bg-[var(--…)]`.
+ * Si un valor no está arriba, no existe. */
+@theme inline {
+  --color-superficie: var(--superficie);
+  --color-superficie-alta: var(--superficie-alta);
+  --color-superficie-flotante: var(--superficie-flotante);
+  --color-superficie-hundida: var(--superficie-hundida);
+
+  --color-texto: var(--texto);
+  --color-suave: var(--texto-suave);
+  --color-tenue: var(--texto-tenue);
+
+  --color-acento: var(--acento);
+  --color-acento-texto: var(--acento-texto);
+  --color-sobre-acento: var(--sobre-acento);
+
+  --color-positivo: var(--positivo);
+  --color-negativo: var(--negativo);
+  --color-aviso: var(--aviso);
+
+  --color-borde: var(--borde);
+  --color-borde-fuerte: var(--borde-fuerte);
+
+  --radius-sm: var(--radio-sm);
+  --radius-md: var(--radio-md);
+  --radius-lg: var(--radio-lg);
+  --radius-xl: var(--radio-xl);
+
+  --font-sans: var(--fuente);
+}

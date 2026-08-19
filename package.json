@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "catalogos": "node scripts/generar-catalogos.mjs",
@@ -14,17 +17,26 @@
     "test:rls": "vitest run --config vitest.online.config.ts",
     "auth:comprobar": "node scripts/comprobar-auth.mjs",
     "db:aplicar": "node scripts/aplicar-migraciones.mjs",
-    "contraste": "node scripts/verificar-contraste.mjs"
+    "contraste": "node scripts/verificar-contraste.mjs",
+    "peso": "node scripts/verificar-peso.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.5",
     "@supabase/supabase-js": "^2.112.3",
     "dotenv": "^17.4.2",
-    "pg": "^8.23.0"
+    "next": "^16.3.1",
+    "pg": "^8.23.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "postcss": "^8.5.26",
     "supabase": "^2.115.0",
+    "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vitest": "^4.1.11"
   }

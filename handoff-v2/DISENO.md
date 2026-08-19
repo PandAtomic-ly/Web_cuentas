@@ -93,13 +93,46 @@ diseño es donde más fácil se pierde:
 
 ---
 
-## 6. Lo que queda por decidir
+## 6. Las dos monedas, sin sumarse (D19)
 
-⚠️ **Las dos monedas juntas, sin sumarse.** Es el reto de diseño del sábado 30
-del cronograma y sigue abierto. Los mockups lo «resuelven» con un «Total Net
-Worth» que suma soles con dólares, que es exactamente lo prohibido.
+**Fichas del mismo peso, una por moneda, con el CÓDIGO encima de cada cifra.**
 
-Tiene que parecer deliberado, no incompleto. Es el riesgo de percepción
-declarado en §9 del plan.
+Era el reto de diseño más difícil del producto y el único con riesgo de
+percepción declarado: «multi-moneda sin cifra total se percibe como
+incompleto». Dos fichas iguales dicen «son dos cosas distintas» sin escribirlo,
+así que la ausencia de un total se lee como una decisión y no como un hueco.
+
+**El código no es decorativo.** Cinco monedas del catálogo comparten el símbolo
+`$` —MXN, ARS, COP, CLP y USD—, más `C$` (Nicaragua y Canadá) y `¥` (Japón y
+China). Puestas una junto a otra, `$ 1,240.50` y `$ 890.000` no dicen cuál es
+cuál. Ese fallo no se ve describiendo el componente: apareció al mirarlo en
+pantalla con tres monedas.
+
+Las otras dos formas que se probaron y por qué se descartan:
+
+- **Jerarquía** (la principal grande, las demás debajo): las secundarias quedan
+  ilegibles en cuanto hay dos con `$`. Añadirles el código convierte la fila en
+  una tabla y pierde la ligereza que la justificaba. Y decide por la persona qué
+  moneda le importa — quien cobra en dólares y gasta en soles no tiene una
+  «principal».
+- **Conmutador** (una a la vez, con pestañas): la que menos incompleta se
+  siente, y la que más esconde. Si no tocas la pestaña te olvidas de que tienes
+  dólares, y este producto existe para no perder de vista el dinero.
+
+Con tres o más monedas las fichas se desplazan en horizontal antes que encoger
+la cifra hasta hacerla ilegible. La incomodidad se le cobra al caso raro, no a
+todos.
+
+`simboloAmbiguo()` en `dinero.ts` dice si un símbolo lo comparten varias
+monedas. **No lo arregla `formatear`**: es una decisión de la pantalla, que es
+la que sabe si hay más de una moneda a la vista.
+
+---
+
+## 7. Lo que queda por decidir
 
 ⚠️ **El icono y el nombre.** Depende de §12.1, que sigue abierto.
+
+⚠️ **El presupuesto de peso contra el framework.** Una página vacía con Next 16
+y React 19 consume 183 KB comprimidos de los 200 del presupuesto. Los dos son
+decisiones del plan y son incompatibles. Ver `npm run peso`.

@@ -12,6 +12,7 @@ import {
   parsearEntrada,
   pasoDeTeclado,
   redondear,
+  simboloAmbiguo,
 } from './dinero';
 
 describe('los decimales salen de la moneda, no de un default de 2', () => {
@@ -196,5 +197,24 @@ describe('la ambigüedad de un separador solo', () => {
   it('un signo repetido solo puede agrupar miles', () => {
     expect(parsearEntrada('1.000.000', 'PYG')).toBe('1000000');
     expect(parsearEntrada('1,234,567', 'PEN')).toBe('1234567.00');
+  });
+});
+
+describe('el símbolo no basta para distinguir monedas', () => {
+  it('cinco monedas del catálogo usan «$»', () => {
+    for (const c of ['USD', 'MXN', 'ARS', 'COP', 'CLP']) {
+      expect(simboloAmbiguo(c), c).toBe(true);
+    }
+  });
+
+  it('el sol y el real no se confunden con nada', () => {
+    expect(simboloAmbiguo('PEN')).toBe(false);
+    expect(simboloAmbiguo('BRL')).toBe(false);
+  });
+
+  it('por eso dos cifras en «$» son indistinguibles sin el código', () => {
+    // El caso real que apareció en la muestra con tres monedas.
+    expect(formatear('1240.50', 'USD').startsWith('$')).toBe(true);
+    expect(formatear('890000', 'CLP').startsWith('$')).toBe(true);
   });
 });
